@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rust for C# developers</title>
-<meta name="claude:search" content="An interactive Rust course for developers who know C# and TypeScript. Fifteen short lessons put Rust next to the equivalent C# or TypeScript code, step through ownership and borrowing in memory, and check understanding with quick questions and exercises that open in the Rust Playground. Includes a searchable C# to Rust cheat sheet and progress tracking. Also a Rust tutorial, crash course or learning guide.">
+<meta name="claude:search" content="An interactive Rust course for developers who know C# and TypeScript. Part 1 teaches the language in fifteen short lessons that put Rust next to the equivalent C# or TypeScript code and step through ownership in memory. Part 2 builds real applications: a console tool, a Web API with a database, a background worker and a Raspberry Pi sensor node. Includes quizzes, exercises, progress tracking and a searchable C# to Rust cheat sheet.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
@@ -176,6 +176,12 @@ tr:last-child td{border-bottom:0}
 .cheats td:last-child{white-space:nowrap}
 .cheats a{font:600 13px/1 var(--mono)}
 
+.run.copy{background:none;border:0;color:var(--accent);cursor:pointer;font-family:inherit}
+.out.term::before{content:"Terminal"}
+.out.http::before{content:"Requests and responses"}
+.cmd{color:var(--accent);font-weight:600}
+.toc-h~.toc-h{margin-top:14px;padding-top:16px;border-top:1px solid var(--line)}
+.acts .btn:only-child{grid-column:1/-1}
 /* theme switch, pager, touch */
 .icon-btn{flex:none;width:36px;height:36px;display:grid;place-items:center;padding:0;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
 .icon-btn:hover{border-color:var(--muted)}
@@ -192,6 +198,7 @@ button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 @media (max-width:700px){
   /* code wraps with a hanging indent; trailing comments move above their line */
   .code pre,.scode,.out pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12.5px}
+  .code pre code{overflow-wrap:anywhere}
   .cx{display:block;padding-left:calc(var(--i)*1ch + 2ch);text-indent:calc(var(--i)*-1ch - 2ch)}
   .tc{display:flex;flex-direction:column-reverse}
   .tc .gap{display:none}
@@ -237,13 +244,13 @@ button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 <header class="top">
   <button id="menu" type="button" aria-expanded="false" aria-controls="toc">Lessons</button>
   <a class="brand" href="#start"><b>Rust</b> for C#<span class="long"> developers</span></a>
-  <div class="prog"><span id="progText">0 / 15</span><span class="bar" aria-hidden="true"><i id="bar"></i></span></div>
+  <div class="prog"><span id="progText">0 / 23</span><span class="bar" aria-hidden="true"><i id="bar"></i></span></div>
   <button id="themeBtn" type="button" class="icon-btn" aria-label="Switch theme"></button>
 </header>
 <div class="shell">
   <nav id="toc" aria-label="Lessons"></nav>
   <main id="main">
-    <article class="lesson"><header class="lh"><h1>Rust for C# developers</h1><p>Fifteen short lessons that map Rust onto what you know from C# and TypeScript.</p></header></article>
+    <article class="lesson"><header class="lh"><h1>Rust for C# developers</h1><p>The Rust language mapped onto what you know from C# and TypeScript, then real applications built with it.</p></header></article>
   </main>
 </div>
 <script>
@@ -256,10 +263,10 @@ function wrapMain(src) {
   return 'fn main() {\n' + src.split('\n').map(l => (l ? '    ' + l : l)).join('\n') + '\n}';
 }
 
-// Full runnable program for a snippet: {src, pre, k, test}
+// Full program for a snippet: {src, pre, post, k, test, crate}
 function program(u) {
-  const s = (u.pre ? u.pre + '\n\n' : '') + u.src;
-  if (u.test || /\bfn main\s*\(/.test(s)) return s;
+  const s = [u.pre, u.src, u.post].filter(Boolean).join('\n\n');
+  if (u.test || u.crate || /\bfn main\s*\(/.test(s)) return s;
   if (u.k === 'items') return s + '\n\nfn main() {}';
   return wrapMain(s);
 }
@@ -268,19 +275,23 @@ function taskCode(t, mid) {
   return [t.top, mid, t.rest].filter(Boolean).join('\n\n');
 }
 
-// Every Rust snippet of a lesson, with what the compiler is expected to say.
+// Every Rust snippet of a lesson, with what the compiler (and a run) is expected to say.
 function units(lesson) {
   const us = [];
+  const more = b => ({ crate: b.crate, post: b.post, runs: b.runs, serve: b.serve, bin: b.bin, cargoTest: b.cargoTest, showRun: b.showRun, panics: b.panics, test: b.test });
   lesson.blocks.forEach((b, i) => {
     const key = lesson.id + ':' + i;
-    if (b.cmp) us.push({ key, src: b.cmp.rs, pre: b.pre, k: b.k, check: b.check || 'ok', out: b.out, showErr: b.showErr, crate: b.crate });
-    else if (b.rs) us.push({ key, src: b.rs, pre: b.pre, k: b.k, check: b.check || 'ok', out: b.out, showErr: b.showErr, crate: b.crate, test: b.test, panics: b.panics });
+    if (b.cmp) us.push({ key, src: b.cmp.rs, pre: b.pre, k: b.k, check: b.check || 'ok', out: b.out, showErr: b.showErr, ...more(b) });
+    else if (b.rs) us.push({ key, src: b.rs, pre: b.pre, k: b.k, check: b.check || 'ok', out: b.out, showErr: b.showErr, ...more(b) });
     else if (b.steps) us.push({ key, src: b.steps.code, pre: b.steps.pre, check: 'ok', out: b.steps.out });
     else if (b.quiz && b.quiz.rs) us.push({ key, src: b.quiz.rs, pre: b.quiz.pre, k: b.quiz.k, check: b.quiz.check || 'ok', out: b.quiz.out, panics: b.quiz.panics });
     else if (b.task) {
       const t = b.task;
-      us.push({ key: key + ':start', src: taskCode(t, t.todo), check: t.startCheck || 'ok' });
-      us.push({ key: key + ':sol', src: taskCode(t, t.sol), check: 'ok', out: t.out });
+      if (t.local) us.push({ key: key + ':sol', src: t.sol, pre: t.pre, check: 'ok', out: t.out, ...more(t), crate: 'apps' });
+      else {
+        us.push({ key: key + ':start', src: taskCode(t, t.todo), check: t.startCheck || 'ok' });
+        us.push({ key: key + ':sol', src: taskCode(t, t.sol), check: 'ok', out: t.out });
+      }
     }
   });
   return us;
@@ -1791,6 +1802,8 @@ rest: R`fn main() {
 "Fighting the borrow checker? Clone first and optimise later. `.clone()` is fine while learning.",
 "If everything turns into `Rc<RefCell<...>>`, restructure: one owner, pass `&mut` down the call chain.",
 ]},
+{h: "Part 2"},
+{p: "The second part of this course turns the language into programs: a console tool, a Web API with a database, a background worker and a Raspberry Pi sensor node. It starts with [the crate ecosystem](#ecosystem)."},
 {h: "Where to read more"},
 {list: [
 "[The Rust Programming Language](https://doc.rust-lang.org/book/): the official book. Chapters 4, 10 and 15 go deeper on ownership, lifetimes and smart pointers.",
@@ -1869,13 +1882,1218 @@ CHEATS.push(
 ["`Channel<T>`", "`std::sync::mpsc::channel()`", "concurrency"]
 );
 
+L({
+id: "ecosystem", part: 2, title: "From the .NET stack to crates", min: 8,
+bridge: ".NET ships an official library for most jobs. Rust ships a small standard library, and the community settles on one or two crates per job. This lesson is the map.",
+blocks: [
+{table: {head: ["Job", ".NET", "Rust"], rows: [
+["Async runtime", "Built in", "`tokio`"],
+["JSON", "`System.Text.Json`", "`serde` + `serde_json`"],
+["Web API", "ASP.NET Core", "`axum`"],
+["HTTP client", "`HttpClient`", "`reqwest`"],
+["Database", "Dapper, EF Core", "`sqlx` (SQL first), `sea-orm` or `diesel` (ORM)"],
+["Command line", "`System.CommandLine`", "`clap`"],
+["Logging", "`ILogger`, Serilog", "`tracing`"],
+["Errors", "Exceptions", "`anyhow` in applications, `thiserror` in libraries"],
+["Configuration", "`IConfiguration`", "`serde` + `toml`, environment variables"],
+["Dependency injection", "`IServiceCollection`", "None. Build your state in `main` and pass it"],
+["Tests", "xUnit, Moq", "Built-in `#[test]`, hand-written fakes"],
+["GPIO", "`System.Device.Gpio`", "`rpi-pal`"],
+]}},
+{p: "Docs for every crate are at docs.rs. To judge a crate, look at recent releases and download counts on crates.io."},
+{h: "Cargo.toml"},
+{code: R`[package]
+name = "notes-api"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+tokio = { version = "1", features = ["full"] }
+serde = { version = "1", features = ["derive"] }
+anyhow = "1"`, lang: "toml", file: "Cargo.toml"},
+{list: [
+"You rarely edit this by hand: `cargo add tokio --features full` writes the line.",
+"`\"1\"` means any compatible 1.x release. `Cargo.lock` pins the exact versions, like `packages.lock.json`. Commit it for applications.",
+"**Features** are compile-time switches inside a crate. You opt in to the parts you need, which keeps builds and binaries small.",
+]},
+{h: "Project layout"},
+{table: {head: ["Path", "Role"], rows: [
+["`src/main.rs`", "Thin entry point: parse input, build state, call the library"],
+["`src/lib.rs`", "The logic, where tests can reach it"],
+["`src/bin/*.rs`", "Extra executables in the same package"],
+["`tests/*.rs`", "Integration tests against the public API"],
+["`[workspace]` in a root `Cargo.toml`", "A solution: several packages built together"],
+]}},
+{h: "No DI container"},
+{cmp: {
+cs: R`public interface IClock { int Hour { get; } }
+
+public class Greeter(IClock clock)
+{
+    public string Greet(string name) =>
+        $"Good {(clock.Hour < 12 ? "morning" : "evening")}, {name}";
+}
+
+// Program.cs: the container wires it up
+builder.Services.AddSingleton<IClock, SystemClock>();
+builder.Services.AddSingleton<Greeter>();`,
+rs: R`trait Clock {
+    fn hour(&self) -> u32;
+}
+
+struct FixedClock(u32);            // a fake for tests
+
+impl Clock for FixedClock {
+    fn hour(&self) -> u32 {
+        self.0
+    }
+}
+
+struct Greeter<C: Clock> {
+    clock: C,                      // the dependency is a field
+}
+
+impl<C: Clock> Greeter<C> {
+    fn greet(&self, name: &str) -> String {
+        let part = if self.clock.hour() < 12 { "morning" } else { "evening" };
+        format!("Good {part}, {name}")
+    }
+}
+
+fn main() {
+    // main is the composition root
+    let greeter = Greeter { clock: FixedClock(9) };
+    println!("{}", greeter.greet("Ann"));
+}`}, out: "Good morning, Ann"},
+{list: [
+"Dependencies are constructor arguments, as in C#. The difference is that `main` passes them by hand. There is no reflection and no runtime resolution, so a missing dependency is a compile error.",
+"Use a generic (`Greeter<C: Clock>`) for zero overhead, or `Arc<dyn Clock>` when the implementation is chosen at runtime.",
+"Shared services for a web app go into one `AppState` struct behind an `Arc`. You will see that in the [Web API lesson](#web-api).",
+]},
+{h: "Versions used in this part"},
+{p: "Every sample in Part 2 was compiled against these releases. Crates below 1.0 may change their API between minor versions."},
+{versions: true},
+{quiz: {q: "Every HTTP handler needs the database pool and the configuration. What is the idiomatic way to provide them?", opts: [
+"Register them in a DI container that resolves handlers by reflection",
+"Build one state struct in `main` and pass it to the handlers behind an `Arc`",
+"Store them in global mutable variables"], a: 1,
+why: "State is passed explicitly. The framework hands each handler a clone of the `Arc`, and the compiler checks that everything in it is safe to share across threads."}},
+{quiz: {q: "What does `features = [\"derive\"]` do in `serde = { version = \"1\", features = [\"derive\"] }`?", opts: [
+"Downloads an extra package at runtime",
+"Compiles in an optional part of the crate, here the `#[derive(Serialize, Deserialize)]` macros",
+"Enables reflection for that crate"], a: 1,
+why: "Features are resolved at compile time. Code behind a feature you did not enable is not built at all."}},
+]});
+
+const CLI_TOP = R`use std::collections::BTreeMap;
+use std::fs;
+use std::path::PathBuf;
+
+use anyhow::{Context, Result};
+use clap::{Parser, ValueEnum};
+
+/// Count log lines per level
+#[derive(Parser)]
+struct Args {
+    /// Log file to read
+    path: PathBuf,
+
+    /// Ignore lines below this level
+    #[arg(long, value_enum, default_value_t = Level::Info)]
+    min_level: Level,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, ValueEnum)]
+enum Level {
+    Info,
+    Warn,
+    Error,
+}
+
+fn parse_level(line: &str) -> Option<Level> {
+    let end = line.find(']')?;
+    match line.get(1..end)? {
+        "INFO" => Some(Level::Info),
+        "WARN" => Some(Level::Warn),
+        "ERROR" => Some(Level::Error),
+        _ => None,
+    }
+}
+
+fn count(text: &str, min: Level) -> BTreeMap<Level, usize> {
+    let mut counts = BTreeMap::new();
+    for level in text.lines().filter_map(parse_level).filter(|l| *l >= min) {
+        *counts.entry(level).or_insert(0) += 1;
+    }
+    counts
+}`;
+
+L({
+id: "cli", part: 2, title: "Console app", min: 10,
+bridge: "A console app is `main`, a struct for the arguments, and functions that return `Result`. `clap` generates the parser and `--help` from that struct, the way System.CommandLine binds to an options class.",
+blocks: [
+{p: "This turns the capstone from Part 1 into a real tool. Set it up with:"},
+{code: R`cargo new logcount
+cd logcount
+cargo add clap --features derive
+cargo add anyhow`, lang: "sh"},
+{rs: CLI_TOP + "\n\n" + R`fn main() -> Result<()> {
+    let args = Args::parse();
+    let text = fs::read_to_string(&args.path)
+        .with_context(|| format!("cannot read {}", args.path.display()))?;
+    for (level, n) in count(&text, args.min_level) {
+        println!("{level:?}: {n}");
+    }
+    Ok(())
+}`, local: true, crate: "apps", bin: "logcount", showRun: true, runs: [
+{show: "cat app.log"},
+{show: "logcount app.log --min-level warn"},
+{show: "logcount missing.log; echo \"exit code $?\""},
+{show: "logcount --help"},
+]},
+{list: [
+"Doc comments (`///`) on the struct and its fields become the help text. A field without `#[arg(long)]` is positional.",
+"`Level` derives `Ord`, so `*l >= min` compares variants in declaration order. `ValueEnum` lets clap parse it and list the allowed values.",
+"`with_context` wraps the I/O error in a readable message and keeps the original as the cause, like an inner exception.",
+"Returning `Err` from `main` prints the error chain to stderr and exits with code 1.",
+]},
+{table: {head: ["C# console habit", "Rust"], rows: [
+["`args` / System.CommandLine", "`clap` with `#[derive(Parser)]`"],
+["`Console.Error.WriteLine`", "`eprintln!`"],
+["`return 2;` from `Main`", "`std::process::ExitCode::from(2)` as the return type of `main`"],
+["`Environment.GetEnvironmentVariable`", "`std::env::var(\"NAME\")`, returns `Result`"],
+["`Console.ReadLine()`", "`std::io::stdin().lines()`"],
+["`File.ReadAllText`", "`std::fs::read_to_string`"],
+["`dotnet run -- app.log`", "`cargo run -- app.log`"],
+]}},
+{tip: "Keep `main.rs` thin and put functions like `count` in `src/lib.rs`. Unit tests and other binaries can then use them."},
+{quiz: {q: "The log file does not exist. What does the program above do?", opts: [
+"It panics with a stack trace",
+"`read_to_string` returns an `Err`, `?` returns it from `main`, and the process exits with code 1",
+"It prints nothing and exits with code 0"], a: 1,
+why: "There is no exception and no panic. The error is a value that travels up through `?`, and the context message is added on the way."}},
+{task: {local: true, title: "Read from standard input", text: "Make `logcount -` read the log from stdin, so it works in a pipe: `cat app.log | logcount -`. Put the reading into its own function and call it from `main`.",
+pre: CLI_TOP,
+sol: R`use std::io::Read;
+
+fn read_input(path: &std::path::Path) -> Result<String> {
+    if path.as_os_str() == "-" {
+        let mut text = String::new();
+        std::io::stdin()
+            .read_to_string(&mut text)
+            .context("cannot read stdin")?;
+        Ok(text)
+    } else {
+        fs::read_to_string(path).with_context(|| format!("cannot read {}", path.display()))
+    }
+}
+
+fn main() -> Result<()> {
+    let args = Args::parse();
+    let text = read_input(&args.path)?;
+    for (level, n) in count(&text, args.min_level) {
+        println!("{level:?}: {n}");
+    }
+    Ok(())
+}`, bin: "logcount", showRun: true, runs: [{show: "cat app.log | logcount -"}]}},
+]});
+
+L({
+id: "json", part: 2, title: "JSON and configuration", min: 9,
+bridge: "`serde` is System.Text.Json with the source generator always on. `#[derive(Serialize, Deserialize)]` writes the converter at compile time, so there is no reflection and no runtime surprise about a type that cannot be serialised.",
+blocks: [
+{code: R`cargo add serde --features derive
+cargo add serde_json`, lang: "sh"},
+{cmp: {
+cs: R`public record Reading(
+    [property: JsonPropertyName("sensor_id")] string SensorId,
+    double Celsius,
+    string? Note,
+    Status Status);
+
+[JsonConverter(typeof(JsonStringEnumConverter<Status>))]
+public enum Status { Ok, Degraded }
+
+var reading = JsonSerializer.Deserialize<Reading>(json)!;
+var text = JsonSerializer.Serialize(reading);`,
+rs: R`use serde::{Deserialize, Serialize};
+
+#[derive(Debug, Serialize, Deserialize)]
+struct Reading {
+    sensor_id: String,
+    celsius: f64,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    note: Option<String>,
+    status: Status,
+}
+
+#[derive(Debug, Serialize, Deserialize)]
+#[serde(rename_all = "lowercase")]
+enum Status {
+    Ok,
+    Degraded,
+}
+
+fn main() -> Result<(), serde_json::Error> {
+    let json = r#"{"sensor_id":"attic","celsius":21.5,"status":"ok"}"#;
+
+    let reading: Reading = serde_json::from_str(json)?;
+    println!("{reading:?}");
+    println!("{}", serde_json::to_string(&reading)?);
+
+    // bad input is an Err value that says where it failed
+    let bad = serde_json::from_str::<Reading>(r#"{"sensor_id":"attic"}"#);
+    println!("{}", bad.unwrap_err());
+    Ok(())
+}`}, local: true, crate: "apps", out: "auto"},
+{list: [
+"A missing field is an error unless the type is `Option` or the field has `#[serde(default)]`. You never get a half-filled object with nulls in it.",
+"Unknown fields are ignored by default, as in System.Text.Json. Add `#[serde(deny_unknown_fields)]` to reject them.",
+"`r#\"...\"#` is a raw string literal: quotes inside need no escaping.",
+]},
+{table: {head: ["System.Text.Json", "serde"], rows: [
+["`[JsonPropertyName(\"x\")]`", "`#[serde(rename = \"x\")]`"],
+["`PropertyNamingPolicy = CamelCase`", "`#[serde(rename_all = \"camelCase\")]` on the type"],
+["`[JsonIgnore]`", "`#[serde(skip)]`"],
+["`JsonStringEnumConverter`", "The default: unit variants are strings"],
+["`[JsonDerivedType]` polymorphism", "An enum with `#[serde(tag = \"type\")]`"],
+["`JsonNode`, `JsonElement`", "`serde_json::Value`"],
+["`JsonSerializer.Serialize(x)`", "`serde_json::to_string(&x)?`"],
+]}},
+{h: "Enums as tagged JSON"},
+{rs: R`use serde::{Deserialize, Serialize};
+
+#[derive(Debug, Serialize, Deserialize)]
+#[serde(tag = "type", rename_all = "snake_case")]
+enum Event {
+    Started { at: u64 },
+    Reading { celsius: f64 },
+    Stopped,
+}
+
+fn main() -> Result<(), serde_json::Error> {
+    println!("{}", serde_json::to_string(&Event::Reading { celsius: 21.5 })?);
+
+    let event: Event = serde_json::from_str(r#"{"type":"started","at":1700000000}"#)?;
+    println!("{event:?}");
+    Ok(())
+}`, local: true, crate: "apps", out: "auto"},
+{p: "The enum from [lesson 7](#enums) maps straight onto the discriminated-union JSON that TypeScript clients expect."},
+{h: "Configuration"},
+{p: "The same derive works for every format serde supports. A typed config file plus environment overrides replaces `appsettings.json` and `IOptions<T>`. Add the parser with `cargo add toml`."},
+{rs: R`use serde::Deserialize;
+
+#[derive(Debug, Deserialize)]
+struct Config {
+    port: u16,
+    database_url: String,
+    #[serde(default = "default_interval")]
+    interval_secs: u64,
+}
+
+fn default_interval() -> u64 {
+    30
+}
+
+fn main() -> anyhow::Result<()> {
+    // normally: std::fs::read_to_string("config.toml")?
+    let text = r#"
+        port = 3000
+        database_url = "sqlite:notes.db"
+    "#;
+    let mut config: Config = toml::from_str(text)?;
+
+    // an environment variable overrides the file
+    if let Ok(port) = std::env::var("APP_PORT") {
+        config.port = port.parse()?;
+    }
+    println!("{} {} {}", config.port, config.database_url, config.interval_secs);
+    Ok(())
+}`, local: true, crate: "apps", out: "auto"},
+{quiz: {q: "The JSON has no `celsius` field, and the struct declares `celsius: f64`. What does `serde_json::from_str` return?", opts: [
+"A `Reading` with `celsius` set to 0",
+"An `Err` saying the field is missing",
+"A `Reading` with `celsius` set to null"], a: 1,
+why: "A required field must be present. To allow absence, say so in the type with `Option<f64>`, or give it `#[serde(default)]`."}},
+{task: {local: true, title: "Average of the healthy sensors", text: "Parse the JSON array below into a `Vec<Reading>` and print the average temperature of the readings whose status is `ok`. Expected output: `21`.",
+sol: R`use serde::Deserialize;
+
+#[derive(Deserialize)]
+struct Reading {
+    celsius: f64,
+    status: Status,
+}
+
+#[derive(Deserialize, PartialEq)]
+#[serde(rename_all = "lowercase")]
+enum Status {
+    Ok,
+    Degraded,
+}
+
+fn main() -> Result<(), serde_json::Error> {
+    let json = r#"[
+        {"celsius": 20.0, "status": "ok"},
+        {"celsius": 55.0, "status": "degraded"},
+        {"celsius": 22.0, "status": "ok"}
+    ]"#;
+
+    let readings: Vec<Reading> = serde_json::from_str(json)?;
+    let ok: Vec<f64> = readings
+        .iter()
+        .filter(|r| r.status == Status::Ok)
+        .map(|r| r.celsius)
+        .collect();
+    println!("{}", ok.iter().sum::<f64>() / ok.len() as f64);
+    Ok(())
+}`, out: "21"}},
+]});
+
+const API_BASE = R`use std::sync::{Arc, Mutex};
+
+use axum::{
+    extract::{Path, State},
+    http::StatusCode,
+    routing::get,
+    Json, Router,
+};
+use serde::{Deserialize, Serialize};
+
+#[derive(Clone, Serialize)]
+struct Note {
+    id: u32,
+    text: String,
+}
+
+#[derive(Deserialize)]
+struct CreateNote {
+    text: String,
+}
+
+#[derive(Default)]
+struct AppState {
+    notes: Mutex<Vec<Note>>,
+}
+
+type Shared = Arc<AppState>;
+
+async fn list(State(state): State<Shared>) -> Json<Vec<Note>> {
+    Json(state.notes.lock().unwrap().clone())
+}`;
+
+const API_FIND = R`async fn find(State(state): State<Shared>, Path(id): Path<u32>) -> Result<Json<Note>, StatusCode> {
+    let notes = state.notes.lock().unwrap();
+    notes
+        .iter()
+        .find(|n| n.id == id)
+        .cloned()
+        .map(Json)
+        .ok_or(StatusCode::NOT_FOUND)
+}`;
+
+const API_TYPES = API_BASE + "\n\n" + API_FIND;
+
+const API_CREATE = R`async fn create(
+    State(state): State<Shared>,
+    Json(body): Json<CreateNote>,
+) -> (StatusCode, Json<Note>) {
+    let mut notes = state.notes.lock().unwrap();
+    let id = notes.last().map_or(1, |n| n.id + 1);
+    let note = Note { id, text: body.text };
+    notes.push(note.clone());
+    (StatusCode::CREATED, Json(note))
+}`;
+
+const API_MAIN = R`#[tokio::main]
+async fn main() {
+    let state = Shared::default();
+    let app = Router::new()
+        .route("/notes", get(list).post(create))
+        .route("/notes/{id}", get(find))
+        .with_state(state);
+
+    let listener = tokio::net::TcpListener::bind("0.0.0.0:3000").await.unwrap();
+    axum::serve(listener, app).await.unwrap();
+}`;
+
+L({
+id: "web-api", part: 2, title: "Web API with axum", min: 14,
+bridge: "axum is ASP.NET Core minimal APIs. Routes map to plain async functions, parameters are bound from the request by their type, and middleware wraps the pipeline. Shared state is passed explicitly instead of resolved from a container.",
+blocks: [
+{code: R`cargo new notes-api
+cd notes-api
+cargo add axum serde_json
+cargo add tokio --features full
+cargo add serde --features derive`, lang: "sh"},
+{cmp: {
+cs: R`var builder = WebApplication.CreateBuilder(args);
+builder.Services.AddSingleton<NoteStore>();
+var app = builder.Build();
+
+app.MapGet("/notes", (NoteStore store) => store.All());
+
+app.MapGet("/notes/{id}", (int id, NoteStore store) =>
+    store.Find(id) is { } note
+        ? Results.Ok(note)
+        : Results.NotFound());
+
+app.MapPost("/notes", (CreateNote body, NoteStore store) =>
+{
+    var note = store.Add(body.Text);
+    return Results.Created($"/notes/{note.Id}", note);
+});
+
+app.Run("http://0.0.0.0:3000");`,
+rs: API_TYPES + "\n\n" + API_CREATE + "\n\n" + API_MAIN}, local: true, crate: "apps", showRun: true, serve: [
+{m: "POST", path: "/notes", json: "{\"text\":\"buy milk\"}", code: 201},
+{m: "GET", path: "/notes", code: 200},
+{m: "GET", path: "/notes/1", code: 200},
+{m: "GET", path: "/notes/9", code: 404},
+{m: "POST", path: "/notes", json: "{\"txt\":\"typo\"}", code: 422},
+]},
+{p: "Start it with `cargo run` and call it with curl or an `.http` file. The box above shows real requests and the status and body that came back. The last one is axum rejecting a body that does not match `CreateNote`, before your handler runs."},
+{table: {head: ["ASP.NET Core", "axum"], rows: [
+["`app.MapGet(\"/x\", handler)`", "`.route(\"/x\", get(handler))`"],
+["Route parameter `{id}`", "`Path(id): Path<u32>`"],
+["`[FromQuery]`", "`Query(q): Query<Params>`"],
+["`[FromBody]`", "`Json(body): Json<T>`, always the last parameter"],
+["Injected service", "`State(state): State<Shared>`"],
+["`IResult`, `Results.Ok(x)`", "Anything that implements `IntoResponse`: `Json(x)`, `StatusCode`, a tuple of both, or a `Result` of them"],
+["Middleware", "A tower layer: `.layer(TraceLayer::new_for_http())`"],
+["Kestrel", "`hyper`, inside axum"],
+]}},
+{list: [
+"Handlers run concurrently on several threads. `Arc` shares the state, `Mutex` guards the mutable part, and code that skips either does not compile.",
+"The parameters of a handler are **extractors**. Each one pulls a typed piece out of the request, and a failed extraction answers with 4xx by itself.",
+]},
+{trap: "Do not hold a `std::sync::Mutex` guard across an `.await`. Lock, do the work, and let the guard drop before awaiting. For state that must be held across awaits, use `tokio::sync::Mutex`, or better, a database."},
+{h: "Errors as one type"},
+{p: "Instead of an exception filter, define an error enum and teach it to become a response. Handlers then return `Result<T, ApiError>` and use `?`."},
+{rs: R`use axum::response::{IntoResponse, Response};
+
+enum ApiError {
+    NotFound,
+    Invalid(String),
+}
+
+impl IntoResponse for ApiError {
+    fn into_response(self) -> Response {
+        let (status, message) = match self {
+            ApiError::NotFound => (StatusCode::NOT_FOUND, "not found".to_string()),
+            ApiError::Invalid(why) => (StatusCode::UNPROCESSABLE_ENTITY, why),
+        };
+        (status, Json(serde_json::json!({ "error": message }))).into_response()
+    }
+}
+
+async fn find(State(state): State<Shared>, Path(id): Path<u32>) -> Result<Json<Note>, ApiError> {
+    let notes = state.notes.lock().unwrap();
+    let note = notes.iter().find(|n| n.id == id).ok_or(ApiError::NotFound)?;
+    Ok(Json(note.clone()))
+}
+
+async fn create(
+    State(state): State<Shared>,
+    Json(body): Json<CreateNote>,
+) -> Result<(StatusCode, Json<Note>), ApiError> {
+    if body.text.trim().is_empty() {
+        return Err(ApiError::Invalid("text must not be empty".to_string()));
+    }
+    let mut notes = state.notes.lock().unwrap();
+    let id = notes.last().map_or(1, |n| n.id + 1);
+    let note = Note { id, text: body.text };
+    notes.push(note.clone());
+    Ok((StatusCode::CREATED, Json(note)))
+}`, pre: API_BASE, post: API_MAIN, local: true, file: "src/main.rs (changed parts)", crate: "apps", showRun: true, serve: [
+{m: "GET", path: "/notes/5", code: 404},
+{m: "POST", path: "/notes", json: "{\"text\":\"  \"}", code: 422},
+{m: "POST", path: "/notes", json: "{\"text\":\"buy milk\"}", code: 201},
+]},
+{quiz: {q: "What is wrong with `async fn create(Json(body): Json<CreateNote>, State(state): State<Shared>)`?", opts: [
+"Nothing, the order of parameters does not matter",
+"`Json` consumes the request body, so it must be the last parameter. This order does not compile",
+"`State` cannot be combined with `Json`"], a: 1,
+why: "Only one extractor may read the body, and axum requires it to come last. The compiler reports that the function does not implement `Handler`."}},
+{quiz: {q: "Two requests call `create` at the same moment. What stops them from corrupting the `Vec`?", opts: [
+"axum runs handlers one at a time",
+"The `Mutex`: `lock()` gives one handler exclusive access, and the compiler would not accept the shared `Vec` without it",
+"Nothing, this is a race condition"], a: 1,
+why: "`Arc<Vec<Note>>` alone is read-only. To mutate shared data you need a lock type, so the unsafe version cannot be written by accident."}},
+{task: {local: true, title: "Delete a note", text: "Add `DELETE /notes/{id}` that answers 204 when the note existed and 404 when it did not.",
+pre: API_TYPES + "\n\n" + API_CREATE,
+sol: R`async fn remove(State(state): State<Shared>, Path(id): Path<u32>) -> StatusCode {
+    let mut notes = state.notes.lock().unwrap();
+    let before = notes.len();
+    notes.retain(|n| n.id != id);
+    if notes.len() < before {
+        StatusCode::NO_CONTENT
+    } else {
+        StatusCode::NOT_FOUND
+    }
+}
+
+#[tokio::main]
+async fn main() {
+    let app = Router::new()
+        .route("/notes", get(list).post(create))
+        .route("/notes/{id}", get(find).delete(remove))
+        .with_state(Shared::default());
+
+    let listener = tokio::net::TcpListener::bind("0.0.0.0:3000").await.unwrap();
+    axum::serve(listener, app).await.unwrap();
+}`, showRun: true, serve: [
+{m: "POST", path: "/notes", json: "{\"text\":\"buy milk\"}", code: 201},
+{m: "DELETE", path: "/notes/1", code: 204},
+{m: "DELETE", path: "/notes/1", code: 404},
+]}},
+]});
+
+L({
+id: "database", part: 2, title: "Database access with sqlx", min: 11,
+bridge: "`sqlx` is closest to Dapper: you write SQL, it maps rows onto structs, asynchronously, over a connection pool. There is no change tracker and no LINQ provider.",
+blocks: [
+{p: "The samples use SQLite so they run with no server. For PostgreSQL, swap the `sqlite` feature for `postgres` and change the connection string."},
+{code: R`cargo add sqlx --features runtime-tokio,sqlite
+cargo add tokio --features full`, lang: "sh"},
+{cmp: {
+cs: R`await using var db = new SqliteConnection("Data Source=:memory:");
+
+await db.ExecuteAsync(
+    "insert into notes (text) values (@text)",
+    new { text = "buy milk" });
+
+var notes = await db.QueryAsync<Note>(
+    "select id, text from notes where text like @q",
+    new { q = "%milk%" });
+
+var missing = await db.QuerySingleOrDefaultAsync<Note>(
+    "select id, text from notes where id = @id",
+    new { id = 99 });
+
+record Note(long Id, string Text);`,
+rs: R`use sqlx::sqlite::SqlitePoolOptions;
+use sqlx::FromRow;
+
+#[derive(Debug, FromRow)]
+struct Note {
+    id: i64,
+    text: String,
+}
+
+#[tokio::main]
+async fn main() -> Result<(), sqlx::Error> {
+    // one connection, because every in-memory SQLite connection is its own database
+    let pool = SqlitePoolOptions::new()
+        .max_connections(1)
+        .connect("sqlite::memory:")
+        .await?;
+
+    sqlx::query("create table notes (id integer primary key, text text not null)")
+        .execute(&pool)
+        .await?;
+
+    let id = sqlx::query("insert into notes (text) values (?)")
+        .bind("buy milk")
+        .execute(&pool)
+        .await?
+        .last_insert_rowid();
+
+    let notes: Vec<Note> = sqlx::query_as("select id, text from notes where text like ?")
+        .bind("%milk%")
+        .fetch_all(&pool)
+        .await?;
+    println!("inserted id {id}");
+    for note in &notes {
+        println!("{} {}", note.id, note.text);
+    }
+
+    let missing: Option<Note> = sqlx::query_as("select id, text from notes where id = ?")
+        .bind(99)
+        .fetch_optional(&pool)
+        .await?;
+    println!("{missing:?}");
+
+    let mut tx = pool.begin().await?;
+    sqlx::query("delete from notes").execute(&mut *tx).await?;
+    drop(tx);                           // no commit: rolled back
+
+    let (left,): (i64,) = sqlx::query_as("select count(*) from notes")
+        .fetch_one(&pool)
+        .await?;
+    println!("{left}");
+    Ok(())
+}`}, local: true, crate: "apps", out: "auto"},
+{list: [
+"Values always go through `bind`. There is no string interpolation into SQL to get wrong.",
+"`fetch_one` errors when there is no row, `fetch_optional` returns `Option`, `fetch_all` returns a `Vec`.",
+"A transaction rolls back when it is dropped without `commit()`. An early return through `?` therefore never leaves one half open.",
+"The pool is cheap to clone. Put it in your `AppState`, or use it as the state directly.",
+]},
+{table: {head: ["Dapper / EF Core", "sqlx"], rows: [
+["`QueryAsync<T>`", "`query_as::<_, T>(sql).fetch_all(&pool)`"],
+["`QuerySingleOrDefaultAsync<T>`", "`.fetch_optional(&pool)`"],
+["`ExecuteAsync`", "`query(sql).execute(&pool)`"],
+["`@name` parameters", "`?` (SQLite, MySQL) or `$1` (PostgreSQL) with `.bind(value)`"],
+["`BeginTransactionAsync`", "`pool.begin().await?`, then `tx.commit().await?`"],
+["EF migrations", "SQL files run by `sqlx::migrate!()` at startup"],
+["LINQ checked by the compiler", "`sqlx::query!` checks the SQL against a real database at compile time"],
+["DbContext, change tracking", "Not in sqlx. Look at `sea-orm` if you want an ORM"],
+]}},
+{quiz: {q: "A handler opens a transaction, runs two statements, and the second one returns an error through `?`. What happens to the first statement?", opts: [
+"It stays applied, because nothing rolled it back",
+"It is rolled back when the transaction value is dropped",
+"The connection is left with an open transaction"], a: 1,
+why: "Cleanup is tied to scope. Leaving the function drops `tx`, and dropping an uncommitted transaction rolls it back."}},
+{task: {local: true, title: "Put the notes API on SQLite", text: "Replace the in-memory `Vec` of the notes API with a SQLite file. Use the pool as the axum state, create the table at startup, and let the database assign ids. Add sqlx to the `notes-api` project first.",
+sol: R`use axum::{
+    extract::{Path, State},
+    http::StatusCode,
+    routing::get,
+    Json, Router,
+};
+use serde::{Deserialize, Serialize};
+use sqlx::{sqlite::SqlitePoolOptions, FromRow, SqlitePool};
+
+#[derive(Serialize, FromRow)]
+struct Note {
+    id: i64,
+    text: String,
+}
+
+#[derive(Deserialize)]
+struct CreateNote {
+    text: String,
+}
+
+// log the database error, answer 500
+fn internal(e: sqlx::Error) -> StatusCode {
+    eprintln!("database error: {e}");
+    StatusCode::INTERNAL_SERVER_ERROR
+}
+
+async fn list(State(db): State<SqlitePool>) -> Result<Json<Vec<Note>>, StatusCode> {
+    let notes = sqlx::query_as("select id, text from notes order by id")
+        .fetch_all(&db)
+        .await
+        .map_err(internal)?;
+    Ok(Json(notes))
+}
+
+async fn find(State(db): State<SqlitePool>, Path(id): Path<i64>) -> Result<Json<Note>, StatusCode> {
+    sqlx::query_as("select id, text from notes where id = ?")
+        .bind(id)
+        .fetch_optional(&db)
+        .await
+        .map_err(internal)?
+        .map(Json)
+        .ok_or(StatusCode::NOT_FOUND)
+}
+
+async fn create(
+    State(db): State<SqlitePool>,
+    Json(body): Json<CreateNote>,
+) -> Result<(StatusCode, Json<Note>), StatusCode> {
+    let note = sqlx::query_as("insert into notes (text) values (?) returning id, text")
+        .bind(body.text)
+        .fetch_one(&db)
+        .await
+        .map_err(internal)?;
+    Ok((StatusCode::CREATED, Json(note)))
+}
+
+#[tokio::main]
+async fn main() -> Result<(), Box<dyn std::error::Error>> {
+    // mode=rwc creates the file if it is missing
+    let db = SqlitePoolOptions::new()
+        .connect("sqlite:notes.db?mode=rwc")
+        .await?;
+    sqlx::query("create table if not exists notes (id integer primary key, text text not null)")
+        .execute(&db)
+        .await?;
+
+    let app = Router::new()
+        .route("/notes", get(list).post(create))
+        .route("/notes/{id}", get(find))
+        .with_state(db);
+
+    let listener = tokio::net::TcpListener::bind("0.0.0.0:3000").await?;
+    axum::serve(listener, app).await?;
+    Ok(())
+}`, showRun: true, serve: [
+{m: "POST", path: "/notes", json: "{\"text\":\"buy milk\"}", code: 201},
+{m: "POST", path: "/notes", json: "{\"text\":\"call Ann\"}", code: 201},
+{m: "GET", path: "/notes", code: 200},
+{m: "GET", path: "/notes/7", code: 404},
+]}},
+]});
+
+L({
+id: "worker", part: 2, title: "Background worker and HTTP client", min: 10,
+bridge: "A `BackgroundService` becomes a loop in an async task with a shutdown signal. `HttpClient` becomes `reqwest::Client`, with the same advice: create one and reuse it.",
+blocks: [
+{code: R`cargo add reqwest --features json
+cargo add tokio --features full
+cargo add serde --features derive
+cargo add anyhow tracing tracing-subscriber`, lang: "sh"},
+{cmp: {
+cs: R`public class Poller(HttpClient http, ILogger<Poller> log)
+    : BackgroundService
+{
+    protected override async Task ExecuteAsync(CancellationToken stop)
+    {
+        using var timer = new PeriodicTimer(TimeSpan.FromSeconds(30));
+        while (await timer.WaitForNextTickAsync(stop))
+        {
+            try
+            {
+                var status = await http.GetFromJsonAsync<Status>(
+                    "https://example.org/status", stop);
+                log.LogInformation("status {State}", status!.State);
+            }
+            catch (HttpRequestException e)
+            {
+                log.LogWarning(e, "poll failed");
+            }
+        }
+    }
+}`,
+rs: R`use std::time::Duration;
+
+use anyhow::Result;
+use serde::Deserialize;
+use tokio::time::{interval, MissedTickBehavior};
+use tracing::{info, warn};
+
+#[derive(Deserialize)]
+struct Status {
+    state: String,
+}
+
+async fn poll(http: &reqwest::Client, url: &str) -> Result<Status> {
+    let status = http
+        .get(url)
+        .send()
+        .await?
+        .error_for_status()?        // 4xx and 5xx become errors
+        .json::<Status>()
+        .await?;
+    Ok(status)
+}
+
+#[tokio::main]
+async fn main() -> Result<()> {
+    tracing_subscriber::fmt::init();
+
+    let http = reqwest::Client::builder()
+        .timeout(Duration::from_secs(10))
+        .build()?;
+    let mut tick = interval(Duration::from_secs(30));
+    tick.set_missed_tick_behavior(MissedTickBehavior::Skip);
+
+    loop {
+        tokio::select! {
+            _ = tick.tick() => match poll(&http, "https://example.org/status").await {
+                Ok(status) => info!(state = %status.state, "status"),
+                Err(e) => warn!(error = %e, "poll failed"),
+            },
+            _ = tokio::signal::ctrl_c() => {
+                info!("shutting down");
+                break;
+            }
+        }
+    }
+    Ok(())
+}`}, local: true, crate: "apps"},
+{list: [
+"`tokio::select!` waits on several futures and runs the branch of the first one that finishes. Here it is the timer or Ctrl+C.",
+"One `?` chain covers the connection error, the bad status and the bad JSON. `anyhow::Result` carries whichever it was.",
+"`info!(state = %status.state, \"status\")` logs a structured field, like a Serilog property. The output format is chosen where you initialise `tracing_subscriber`.",
+"A failed poll is logged and the loop continues. Nothing can escape as an unhandled exception and kill the service.",
+]},
+{table: {head: [".NET", "Rust"], rows: [
+["`BackgroundService`", "A loop inside `tokio::spawn` or `main`"],
+["`PeriodicTimer`", "`tokio::time::interval`"],
+["`CancellationToken`", "`tokio::select!` with a shutdown future, or `CancellationToken` from `tokio-util`"],
+["`HttpClient` + `GetFromJsonAsync`", "`reqwest::Client`, `.send()`, `.json::<T>()`"],
+["`Task.WhenAll` over many jobs", "`tokio::task::JoinSet`"],
+["`Channel.CreateBounded<T>`", "`tokio::sync::mpsc::channel(capacity)`"],
+["`task.WaitAsync(timeout)`", "`tokio::time::timeout(duration, future)`"],
+]}},
+{h: "A queue between tasks"},
+{rs: R`use tokio::sync::mpsc;
+
+#[tokio::main]
+async fn main() {
+    // bounded: send waits while the queue is full
+    let (tx, mut rx) = mpsc::channel::<u32>(8);
+
+    let producer = tokio::spawn(async move {
+        for job in 1..=5 {
+            tx.send(job).await.unwrap();
+        }
+        // tx is dropped here, which closes the channel
+    });
+
+    let mut total = 0;
+    while let Some(job) = rx.recv().await {
+        total += job;
+    }
+    producer.await.unwrap();
+    println!("{total}");
+}`, local: true, crate: "apps", out: "15"},
+{p: "This is the producer and consumer pattern behind most workers: one task reads from a socket, a queue or a timer, and another does the slow work. The bounded channel gives you backpressure for free."},
+{quiz: {q: "In the `select!` loop above, Ctrl+C arrives while a poll is waiting for the HTTP response. What happens to that request?", opts: [
+"It runs to completion in the background",
+"Its future is dropped, which cancels the request",
+"The program hangs until the timeout"], a: 1,
+why: "`select!` drops the futures that lost. Dropping a future is how cancellation works in Rust, so no token has to be threaded through the call."}},
+{task: {local: true, title: "Settings from the environment", text: "Write a generic helper that reads an environment variable and parses it, falling back to a default when the variable is missing or invalid. Use it for `POLL_SECS`.",
+sol: R`use std::str::FromStr;
+
+fn setting<T: FromStr>(name: &str, default: T) -> T {
+    std::env::var(name)
+        .ok()
+        .and_then(|value| value.parse().ok())
+        .unwrap_or(default)
+}
+
+fn main() {
+    let secs: u64 = setting("POLL_SECS", 30);
+    println!("{secs}");
+}`, out: "30"}},
+]});
+
+L({
+id: "iot", part: 2, title: "IoT on a Raspberry Pi", min: 12,
+bridge: "On a Pi, a Rust program is an ordinary Linux process that drives hardware through the kernel, as System.Device.Gpio does. There is no GC pause in your timing and no runtime to install on the device.",
+blocks: [
+{p: "The GPIO crate here is `rpi-pal`. It is the maintained fork of `rppal`, which was retired in July 2025, and has the same API. These samples compile but could not be run here, because that needs a Pi."},
+{code: R`cargo add rpi-pal`, lang: "sh"},
+{cmp: {
+cs: R`using System.Device.Gpio;
+
+const int Led = 17;
+
+using var gpio = new GpioController();
+gpio.OpenPin(Led, PinMode.Output);
+
+while (true)
+{
+    gpio.Write(Led, PinValue.High);
+    Thread.Sleep(500);
+    gpio.Write(Led, PinValue.Low);
+    Thread.Sleep(500);
+}`,
+rs: R`use std::thread;
+use std::time::Duration;
+
+use rpi_pal::gpio::Gpio;
+
+const LED: u8 = 17;                 // BCM pin number
+
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let mut led = Gpio::new()?.get(LED)?.into_output();
+
+    loop {
+        led.toggle();
+        thread::sleep(Duration::from_millis(500));
+    }
+}`}, local: true, crate: "apps"},
+{list: [
+"`get(LED)?` hands out the pin once. A second `get` for the same pin fails, so two parts of the program cannot fight over it. That is ownership applied to hardware.",
+"The pin is reset to its previous state when `led` is dropped.",
+"Your user must be in the `gpio` group, or the program needs `sudo`.",
+]},
+{h: "Inputs and I2C"},
+{rs: R`use rpi_pal::gpio::Gpio;
+use rpi_pal::i2c::I2c;
+
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    // a button between GPIO 27 and ground
+    let button = Gpio::new()?.get(27)?.into_input_pullup();
+    println!("pressed: {}", button.is_low());
+
+    // read the chip id register (0xD0) of a BME280 sensor at address 0x76
+    let mut i2c = I2c::new()?;
+    i2c.set_slave_address(0x76)?;
+    let mut id = [0u8; 1];
+    i2c.write_read(&[0xD0], &mut id)?;
+    println!("chip id: {:#04x}", id[0]);
+    Ok(())
+}`, local: true, crate: "apps"},
+{p: "For a real sensor you rarely write register code yourself. Driver crates are written against the traits of `embedded-hal`, the interface layer for pins and buses. The same driver then works on a Pi and on a microcontroller."},
+{h: "A sensor node"},
+{p: "Everything from the earlier lessons in one device program: read a value on a timer, serialise it, publish it over MQTT, switch an LED, shut down cleanly."},
+{code: R`cargo add rpi-pal rumqttc anyhow serde_json
+cargo add tokio --features full
+cargo add serde --features derive`, lang: "sh"},
+{rs: R`use std::time::Duration;
+
+use anyhow::{Context, Result};
+use rpi_pal::gpio::Gpio;
+use rumqttc::{AsyncClient, MqttOptions, QoS};
+use serde::Serialize;
+use tokio::time::interval;
+
+#[derive(Serialize)]
+struct Reading {
+    celsius: f32,
+}
+
+fn cpu_temp() -> Result<f32> {
+    let raw = std::fs::read_to_string("/sys/class/thermal/thermal_zone0/temp")
+        .context("cannot read the temperature sensor")?;
+    Ok(raw.trim().parse::<f32>()? / 1000.0)
+}
+
+#[tokio::main]
+async fn main() -> Result<()> {
+    let mut led = Gpio::new()?.get(17)?.into_output();
+
+    let mut options = MqttOptions::new("pi-node-1", "broker.local", 1883);
+    options.set_keep_alive(Duration::from_secs(30));
+    let (mqtt, mut connection) = AsyncClient::new(options, 10);
+
+    // the connection has to be polled, or nothing is sent
+    tokio::spawn(async move {
+        loop {
+            if let Err(e) = connection.poll().await {
+                eprintln!("mqtt: {e}");
+                tokio::time::sleep(Duration::from_secs(5)).await;
+            }
+        }
+    });
+
+    let mut tick = interval(Duration::from_secs(10));
+    loop {
+        tokio::select! {
+            _ = tick.tick() => {
+                let reading = Reading { celsius: cpu_temp()? };
+                if reading.celsius > 60.0 { led.set_high() } else { led.set_low() }
+                let payload = serde_json::to_vec(&reading)?;
+                mqtt.publish("home/pi/cpu", QoS::AtLeastOnce, false, payload).await?;
+            }
+            _ = tokio::signal::ctrl_c() => break,
+        }
+    }
+    led.set_low();
+    Ok(())
+}`, local: true, crate: "apps"},
+{h: "Build and deploy"},
+{p: "The simplest route is to install rustup on the Pi and run `cargo build --release` there. It is slow on small boards, so the usual next step is to cross-compile on your PC:"},
+{code: R`rustup target add aarch64-unknown-linux-gnu
+sudo apt install gcc-aarch64-linux-gnu       # the linker, on Debian, Ubuntu or WSL
+
+cargo build --release --target aarch64-unknown-linux-gnu
+scp target/aarch64-unknown-linux-gnu/release/pi-node pi@raspberrypi.local:`, lang: "sh"},
+{code: R`[target.aarch64-unknown-linux-gnu]
+linker = "aarch64-linux-gnu-gcc"`, lang: "toml", file: ".cargo/config.toml"},
+{table: {head: ["Board and OS", "Target"], rows: [
+["Pi 3, 4, 5, Zero 2 W with 64-bit OS", "`aarch64-unknown-linux-gnu`"],
+["The same boards with 32-bit OS", "`armv7-unknown-linux-gnueabihf`"],
+["Pi Zero, Zero W, Pi 1", "`arm-unknown-linux-gnueabihf`. Rust runs on these; .NET does not"],
+]}},
+{p: "Run it as a service so it starts at boot and restarts after a crash:"},
+{code: R`[Unit]
+Description=Pi sensor node
+After=network-online.target
+
+[Service]
+ExecStart=/home/pi/pi-node
+Restart=on-failure
+User=pi
+
+[Install]
+WantedBy=multi-user.target`, lang: "ini", file: "/etc/systemd/system/pi-node.service"},
+{code: R`sudo systemctl enable --now pi-node
+journalctl -u pi-node -f`, lang: "sh"},
+{tip: "A Raspberry Pi Pico or an ESP32 has no operating system. Rust runs there too, without the standard library (`no_std`), usually with the Embassy framework. The language is the same; the crates differ."},
+{quiz: {q: "Which target do you build for a Raspberry Pi 4 running 64-bit Raspberry Pi OS?", opts: ["`x86_64-unknown-linux-gnu`", "`aarch64-unknown-linux-gnu`", "`arm-unknown-linux-gnueabihf`"], a: 1,
+why: "A target names the CPU architecture, the OS and the C library. `aarch64` is 64-bit ARM. The third option is for the ARMv6 boards."}},
+{quiz: {q: "Why are sensor drivers written against `embedded-hal` traits instead of a specific GPIO crate?", opts: [
+"The traits make the drivers faster",
+"One driver then works on any board whose crate implements the traits",
+"The traits are required by the Linux kernel"], a: 1,
+why: "It is the interface idea from [lesson 9](#traits): the driver depends on a trait such as an I2C bus, and each platform supplies the implementation."}},
+]});
+
+L({
+id: "shipping", part: 2, title: "Test, package, deploy", min: 10,
+bridge: "The pipeline is the one you know: test, build Release, containerise, run in CI. The difference is the artefact. It is one native executable, so there is no runtime image to patch and startup is immediate.",
+blocks: [
+{h: "Test the API without a socket"},
+{p: "Build the router in a function. Tests then call it directly, in memory, which is the role `WebApplicationFactory` plays in ASP.NET Core. Add the helpers with `cargo add --dev tower --features util` and `cargo add --dev http-body-util`."},
+{rs: R`pub fn app() -> Router {
+    Router::new()
+        .route("/notes", get(list).post(create))
+        .route("/notes/{id}", get(find))
+        .with_state(Shared::default())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use axum::body::Body;
+    use axum::http::Request;
+    use http_body_util::BodyExt;    // collect()
+    use tower::ServiceExt;          // oneshot()
+
+    #[tokio::test]
+    async fn create_then_fetch() {
+        let app = app();
+
+        let request = Request::post("/notes")
+            .header("content-type", "application/json")
+            .body(Body::from(r#"{"text":"buy milk"}"#))
+            .unwrap();
+        let response = app.clone().oneshot(request).await.unwrap();
+        assert_eq!(response.status(), StatusCode::CREATED);
+
+        let request = Request::get("/notes/1").body(Body::empty()).unwrap();
+        let response = app.oneshot(request).await.unwrap();
+        let body = response.into_body().collect().await.unwrap().to_bytes();
+        assert_eq!(&body[..], br#"{"id":1,"text":"buy milk"}"#);
+    }
+
+    #[tokio::test]
+    async fn unknown_note_is_404() {
+        let request = Request::get("/notes/42").body(Body::empty()).unwrap();
+        let response = app().oneshot(request).await.unwrap();
+        assert_eq!(response.status(), StatusCode::NOT_FOUND);
+    }
+}`, pre: API_TYPES + "\n\n" + API_CREATE, local: true, file: "src/lib.rs (router and tests)", crate: "apps", cargoTest: true, showRun: true},
+{h: "A main for production"},
+{rs: R`use tower_http::trace::TraceLayer;
+
+async fn shutdown_signal() {
+    use tokio::signal::unix::{signal, SignalKind};
+    let mut term = signal(SignalKind::terminate()).expect("install SIGTERM handler");
+    tokio::select! {
+        _ = tokio::signal::ctrl_c() => {}
+        _ = term.recv() => {}        // docker stop, Kubernetes, systemd
+    }
+}
+
+#[tokio::main]
+async fn main() -> Result<(), Box<dyn std::error::Error>> {
+    tracing_subscriber::fmt::init();
+    let port = std::env::var("PORT").unwrap_or_else(|_| "3000".to_string());
+
+    let app = app()
+        .route("/health", get(|| async { "ok" }))
+        .layer(TraceLayer::new_for_http());
+
+    let listener = tokio::net::TcpListener::bind(format!("0.0.0.0:{port}")).await?;
+    tracing::info!("listening on port {port}");
+    axum::serve(listener, app)
+        .with_graceful_shutdown(shutdown_signal())
+        .await?;
+    Ok(())
+}`, pre: API_TYPES + "\n\n" + API_CREATE + "\n\n" + R`pub fn app() -> Router {
+    Router::new()
+        .route("/notes", get(list).post(create))
+        .route("/notes/{id}", get(find))
+        .with_state(Shared::default())
+}`, local: true, crate: "apps", showRun: true, serve: [{m: "GET", path: "/health", code: 200}]},
+{list: [
+"Configuration comes from the environment, as in any container.",
+"`TraceLayer` logs every request through `tracing`. Needs `cargo add tower-http --features trace`.",
+"On SIGTERM the server stops accepting connections and finishes the requests in flight before `main` returns.",
+]},
+{h: "Release build"},
+{code: R`[profile.release]
+lto = "thin"          # optimise across crates
+codegen-units = 1     # slower build, faster code
+strip = true          # drop debug symbols from the binary`, lang: "toml", file: "Cargo.toml"},
+{p: "`cargo build --release` writes one executable to `target/release/`. Debug builds are much slower at runtime, so never benchmark or deploy them."},
+{h: "Container"},
+{code: R`FROM rust:1-bookworm AS build
+WORKDIR /app
+COPY . .
+RUN cargo build --release
+
+FROM debian:bookworm-slim
+COPY --from=build /app/target/release/notes-api /usr/local/bin/notes-api
+ENV PORT=3000
+EXPOSE 3000
+CMD ["notes-api"]`, lang: "docker", file: "Dockerfile"},
+{list: [
+"Build and runtime stages use the same Debian release, so the C library versions match.",
+"The final image holds the base system and one binary. There is no SDK and no runtime layer.",
+"For a fully static binary, build for `x86_64-unknown-linux-musl` and copy it into a `scratch` image.",
+]},
+{h: "CI"},
+{code: R`name: ci
+on: [push, pull_request]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy, rustfmt
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo fmt --check
+      - run: cargo clippy --all-targets -- -D warnings
+      - run: cargo test`, lang: "yaml", file: ".github/workflows/ci.yml"},
+{table: {head: [".NET", "Rust"], rows: [
+["`dotnet test`", "`cargo test`"],
+["`WebApplicationFactory`", "Call the `Router` with `oneshot`"],
+["`dotnet publish -c Release`", "`cargo build --release`"],
+["Warnings as errors", "`cargo clippy -- -D warnings`"],
+["`dotnet format --verify-no-changes`", "`cargo fmt --check`"],
+["`mcr.microsoft.com/dotnet/aspnet` base image", "A slim Debian image, or `scratch` with musl"],
+["`IHostApplicationLifetime`", "`with_graceful_shutdown(signal)`"],
+]}},
+{p: "The Dockerfile and the workflow follow the standard patterns but were not executed while building this course. The Rust code and the tests were."},
+{quiz: {q: "Why does the test call `app.clone().oneshot(request)` instead of sending an HTTP request to a port?", opts: [
+"Tests are not allowed to open sockets",
+"A `Router` is a service: a function from request to response. Calling it directly is faster and needs no free port",
+"`oneshot` is the only way to start an axum server"], a: 1,
+why: "The whole pipeline still runs: routing, extractors, your handler, the response. Only the network is skipped."}},
+{quiz: {q: "`docker stop` sends SIGTERM. What does the server above do?", opts: [
+"It is killed immediately",
+"It stops accepting new connections, completes the requests in flight, then exits",
+"It ignores the signal"], a: 1,
+why: "`with_graceful_shutdown` waits for the future you pass in. When that future completes, axum drains open requests before `serve` returns."}},
+]});
+
+CHEATS.push(
+["NuGet search, API docs", "crates.io, docs.rs", "ecosystem"],
+["`IServiceCollection`, constructor injection", "state struct built in `main`, passed explicitly", "ecosystem"],
+["System.CommandLine", "`clap` with `#[derive(Parser)]`", "cli"],
+["`Console.Error.WriteLine`", "`eprintln!`", "cli"],
+["`Environment.GetEnvironmentVariable`", "`std::env::var(\"NAME\")`", "cli"],
+["`JsonSerializer.Deserialize<T>(json)`", "`serde_json::from_str::<T>(json)?`", "json"],
+["`[JsonPropertyName(\"x\")]`", "`#[serde(rename = \"x\")]`", "json"],
+["`appsettings.json`, `IOptions<T>`", "a `Deserialize` struct + `toml`, env overrides", "json"],
+["`app.MapGet(\"/x\", handler)`", "`.route(\"/x\", get(handler))`", "web-api"],
+["`[FromBody]`, `[FromQuery]`", "`Json<T>`, `Query<T>` extractors", "web-api"],
+["`Results.NotFound()`", "`StatusCode::NOT_FOUND`", "web-api"],
+["ASP.NET middleware", "tower layer, `.layer(...)`", "web-api"],
+["Dapper `QueryAsync<T>`", "`sqlx::query_as(sql).fetch_all(&pool)`", "database"],
+["`BeginTransaction` / `Commit`", "`pool.begin()` / `tx.commit()`", "database"],
+["`BackgroundService`", "loop in `tokio::spawn` with `select!`", "worker"],
+["`HttpClient.GetFromJsonAsync<T>`", "`reqwest` `.get(url).send().await?.json::<T>()`", "worker"],
+["`ILogger.LogInformation`", "`tracing::info!`", "worker"],
+["`PeriodicTimer`", "`tokio::time::interval`", "worker"],
+["`GpioController.OpenPin`", "`Gpio::new()?.get(pin)?.into_output()`", "iot"],
+["`WebApplicationFactory`", "`Router` + `oneshot`", "shipping"],
+["`dotnet publish -c Release`", "`cargo build --release`", "shipping"]
+);
+
 const ERR = {"ownership:1":"error[E0382]: borrow of moved value: `a`\n --> src/main.rs:5:20\n  |\n2 |     let a = vec![1, 2, 3];\n  |         - move occurs because `a` has type `Vec<i32>`, which does not implement the `Copy` trait\n3 |     let mut b = a;        // the Vec moves from a to b\n  |                 - value moved here\n4 |     b.push(4);\n5 |     println!(\"{}\", a.len());\n  |                    ^ value borrowed here after move\n  |\nhelp: consider cloning the value if the performance cost is acceptable\n  |\n3 |     let mut b = a.clone();        // the Vec moves from a to b\n  |                  ++++++++","borrowing:3":"error[E0502]: cannot borrow `list` as mutable because it is also borrowed as immutable\n --> src/main.rs:5:13\n  |\n3 |     for x in &list {\n  |              -----\n  |              |\n  |              immutable borrow occurs here\n  |              immutable borrow later used here\n4 |         if *x == 2 {\n5 |             list.push(4);\n  |             ^^^^^^^^^^^^ mutable borrow occurs here","lifetimes:1":"error[E0106]: missing lifetime specifier\n --> src/main.rs:1:32\n  |\n1 | fn longer(a: &str, b: &str) -> &str {\n  |              ----     ----     ^ expected named lifetime parameter\n  |\n  = help: this function's return type contains a borrowed value, but the signature does not say whether it is borrowed from `a` or `b`\nhelp: consider introducing a named lifetime parameter\n  |\n1 | fn longer<'a>(a: &'a str, b: &'a str) -> &'a str {\n  |          ++++     ++          ++          ++"};
+const RUNS = {"cli:2":"$ cat app.log\n[INFO] started\n[WARN] disk at 91%\n[ERROR] write failed\n[INFO] retry\nnoise\n\n$ logcount app.log --min-level warn\nWarn: 1\nError: 1\n\n$ logcount missing.log; echo \"exit code $?\"\nError: cannot read missing.log\n\nCaused by:\n    No such file or directory (os error 2)\nexit code 1\n\n$ logcount --help\nCount log lines per level\n\nUsage: logcount [OPTIONS] <PATH>\n\nArguments:\n  <PATH>  Log file to read\n\nOptions:\n      --min-level <MIN_LEVEL>  Ignore lines below this level [default: info] [possible values: info, warn, error]\n  -h, --help                   Print help","cli:7:sol":"$ cat app.log | logcount -\nInfo: 2\nWarn: 1\nError: 1","json:1":"Reading { sensor_id: \"attic\", celsius: 21.5, note: None, status: Ok }\n{\"sensor_id\":\"attic\",\"celsius\":21.5,\"status\":\"ok\"}\nmissing field `celsius` at line 1 column 21","json:5":"{\"type\":\"reading\",\"celsius\":21.5}\nStarted { at: 1700000000 }","json:9":"3000 sqlite:notes.db 30","web-api:1":"POST /notes  {\"text\":\"buy milk\"}\n201  {\"id\":1,\"text\":\"buy milk\"}\n\nGET /notes\n200  [{\"id\":1,\"text\":\"buy milk\"}]\n\nGET /notes/1\n200  {\"id\":1,\"text\":\"buy milk\"}\n\nGET /notes/9\n404\n\nPOST /notes  {\"txt\":\"typo\"}\n422  Failed to deserialize the JSON body into the target type: missing field `text` at line 1 column 14","web-api:8":"GET /notes/5\n404  {\"error\":\"not found\"}\n\nPOST /notes  {\"text\":\"  \"}\n422  {\"error\":\"text must not be empty\"}\n\nPOST /notes  {\"text\":\"buy milk\"}\n201  {\"id\":1,\"text\":\"buy milk\"}","web-api:11:sol":"POST /notes  {\"text\":\"buy milk\"}\n201  {\"id\":1,\"text\":\"buy milk\"}\n\nDELETE /notes/1\n204\n\nDELETE /notes/1\n404","database:2":"inserted id 1\n1 buy milk\nNone\n1","database:6:sol":"POST /notes  {\"text\":\"buy milk\"}\n201  {\"id\":1,\"text\":\"buy milk\"}\n\nPOST /notes  {\"text\":\"call Ann\"}\n201  {\"id\":2,\"text\":\"call Ann\"}\n\nGET /notes\n200  [{\"id\":1,\"text\":\"buy milk\"},{\"id\":2,\"text\":\"call Ann\"}]\n\nGET /notes/7\n404","shipping:2":"$ cargo test\nrunning 2 tests\ntest unknown_note_is_404 ... ok\ntest create_then_fetch ... ok\ntest result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out","shipping:4":"GET /health\n200  ok"};
+const VERS = {"tokio":"1.54.2","serde":"1.0.230","serde_json":"1.0.157","clap":"4.6.10","anyhow":"1.0.105","axum":"0.8.9","tower-http":"0.7.1","sqlx":"0.9.1","reqwest":"0.13.5","tracing":"0.1.44","tracing-subscriber":"0.3.23","toml":"1.2.3","rumqttc":"0.25.1","rpi-pal":"0.22.3"};
 
 </script>
 <script>
 const $ = (s, e = document) => e.querySelector(s);
 const main = $('#main'), toc = $('#toc'), menu = $('#menu');
-const NAMES = { rs: 'Rust', cs: 'C#', ts: 'TypeScript', sh: 'Shell', txt: 'Files' };
+const NAMES = { rs: 'Rust', cs: 'C#', ts: 'TypeScript', sh: 'Shell', txt: 'Files', toml: 'TOML', ini: 'systemd', docker: 'Dockerfile', yaml: 'YAML' };
+const PARTS = { 1: 'Part 1 · The language', 2: 'Part 2 · Real applications' };
 const PLAY = 'https://play.rust-lang.org/?version=stable&mode=debug&edition=2024&code=';
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -1935,7 +3153,7 @@ const PRIM = words('i8 i16 i32 i64 i128 isize u8 u16 u32 u64 u128 usize f32 f64 
 const RE_RS = /(\/\/[^\n]*|\/\*[\s\S]*?\*\/)|("(?:\\.|[^"\\])*")|('(?:\\.|[^'\\])')|('[a-z_]\w*)|(#!?\[[^\]\n]*\])|(\b\d[\d_]*(?:\.\d+)?\w*)|(\b[A-Za-z_]\w*(?:!(?!=))?)/g;
 const RE_C = /(\/\/[^\n]*|\/\*[\s\S]*?\*\/)|("(?:\\.|[^"\\])*")|()()()(\b\d[\d_]*(?:\.\d+)?\w*)|(\b[A-Za-z_]\w*)/g;
 function hl(src, lang) {
-  if (!KW[lang]) return esc(src).replace(/^(#.*)$/gm, '<i class="c">$1</i>');
+  if (!KW[lang]) return esc(src).replace(/(^|\s)(#.*)$/gm, '$1<i class="c">$2</i>');
   const rs = lang === 'rs', re = rs ? RE_RS : RE_C;
   re.lastIndex = 0;
   let out = '', last = 0, m;
@@ -1983,7 +3201,9 @@ const CM = {}, ST = {}, QZ = {}, TK = {};
 const playUrl = u => PLAY + encodeURIComponent(program(u));
 function fig(src, lang, o = {}) {
   const run = o.unit ? `<a class="run" href="${esc(playUrl(o.unit))}" target="_blank" rel="noopener">${o.runLabel || 'Run'} ↗</a>` : '';
-  return `<figure class="code"><figcaption><span class="lang ${lang}">${NAMES[lang]}</span>${run}</figcaption><pre${o.nums ? ' class="nums"' : ''}><code>${lines(src, lang)}</code></pre></figure>`;
+  const copy = o.copy ? `<button type="button" class="run copy" data-copy="${o.copy}">Copy</button>` : '';
+  if (o.copy) TK[o.copy] = src;
+  return `<figure class="code"><figcaption><span class="lang ${lang}">${esc(o.file || NAMES[lang] || lang)}</span>${run}${copy}</figcaption><pre${o.nums ? ' class="nums"' : ''}><code>${lines(src, lang)}</code></pre></figure>`;
 }
 function otherPane(key, c) {
   const langs = ['cs', 'ts'].filter(l => c[l]);
@@ -1999,7 +3219,13 @@ function errBox(t) {
   const link = code ? `<a href="https://doc.rust-lang.org/error_codes/${code}.html" target="_blank" rel="noopener">About ${code} ↗</a>` : '';
   return `<div class="err"><div class="err-h"><span>Compiler says</span>${link}</div><pre>${hlErr(t)}</pre></div>`;
 }
-const after = (b, key) => (b.out !== undefined ? outBox(b.out) : '') + (b.showErr && ERR[key] ? errBox(ERR[key]) : '');
+function termBox(text, kind) {
+  const isCmd = l => kind === 'http' ? /^(GET|POST|PUT|PATCH|DELETE) /.test(l) : l.startsWith('$ ');
+  return `<div class="out term ${kind}"><pre>${text.split('\n').map(l => isCmd(l) ? `<b class="cmd">${esc(l)}</b>` : esc(l)).join('\n')}</pre></div>`;
+}
+const runBox = (b, key) => b.showRun && RUNS[key] ? termBox(RUNS[key], b.serve ? 'http' : 'term') : '';
+const after = (b, key) => (b.out === 'auto' ? (RUNS[key] !== undefined ? outBox(RUNS[key]) : '') : b.out !== undefined ? outBox(b.out) : '') + (b.showErr && ERR[key] ? errBox(ERR[key]) : '') + runBox(b, key);
+const rustOpts = (b, key) => b.local ? { copy: key, file: b.file || 'src/main.rs' } : { unit: { src: b.rs || b.cmp.rs, pre: b.pre, k: b.k, test: b.test } };
 const note = (cls, tag, text) => `<div class="note ${cls}"><span class="tag">${tag}</span><p>${md(text)}</p></div>`;
 
 function block(les, b, i) {
@@ -2010,12 +3236,13 @@ function block(les, b, i) {
   if (b.trap) return note('trap', 'Trap', b.trap);
   if (b.tip) return note('tip', 'Tip', b.tip);
   if (b.table) return `<div class="tw"><table${b.table.head.length > 2 ? ' class="t3"' : ''}><thead><tr>${b.table.head.map(h => `<th>${md(h)}</th>`).join('')}</tr></thead><tbody>${b.table.rows.map(r => `<tr>${r.map((c, j) => `<td data-l="${esc(b.table.head[j])}"><span>${md(c)}</span></td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
-  if (b.code) return fig(b.code, b.lang);
+  if (b.code) return fig(b.code, b.lang, { file: b.file, copy: key });
+  if (b.versions) return `<div class="tw"><table><thead><tr><th>Crate</th><th>Version</th></tr></thead><tbody>${Object.entries(VERS).map(([n, v]) => `<tr><td><code>${esc(n)}</code></td><td>${esc(v)}</td></tr>`).join('')}</tbody></table></div>`;
   if (b.cmp) {
     CM[key] = b.cmp;
-    return `<div class="stack"><div class="cmp">${otherPane(key, b.cmp)}${fig(b.cmp.rs, 'rs', { unit: { src: b.cmp.rs, pre: b.pre, k: b.k } })}</div>${after(b, key)}</div>`;
+    return `<div class="stack"><div class="cmp">${otherPane(key, b.cmp)}${fig(b.cmp.rs, 'rs', rustOpts(b, key))}</div>${after(b, key)}</div>`;
   }
-  if (b.rs) return `<div class="stack">${fig(b.rs, 'rs', { unit: { src: b.rs, pre: b.pre, k: b.k, test: b.test } })}${after(b, key)}</div>`;
+  if (b.rs) return `<div class="stack">${fig(b.rs, 'rs', rustOpts(b, key))}${after(b, key)}</div>`;
   if (b.steps) { ST[key] = { s: b.steps, at: 0 }; return `<section class="steps" data-steps="${key}"></section>`; }
   if (b.quiz) { QZ[key] = b.quiz; return `<section class="quiz" data-quiz="${key}"></section>`; }
   if (b.task) return task(key, b.task);
@@ -2044,6 +3271,12 @@ function drawQuiz(el) {
     (done ? `<p class="why"><strong>${ans === q.a ? 'Correct.' : 'Not quite.'}</strong> ${md(q.why)}</p>` : '');
 }
 function task(key, t) {
+  if (t.local) {
+    const k = key + ':sol';
+    return `<section class="task"><div class="qh"><span class="tag">Exercise</span><h3>${md(t.title)}</h3></div><p>${md(t.text)}</p>
+<div class="acts"><button type="button" class="btn" data-sol aria-expanded="false">Show solution</button></div>
+<div class="sol" hidden>${fig(t.sol, 'rs', { copy: k, file: t.pre ? 'src/main.rs (changed parts)' : 'src/main.rs' })}${t.out !== undefined ? outBox(t.out) : ''}${runBox(t, k)}${t.note ? `<p>${md(t.note)}</p>` : ''}</div></section>`;
+  }
   const start = taskCode(t, t.todo), sol = taskCode(t, t.sol);
   TK[key] = start;
   const shown = t.top || t.rest ? t.sol : sol;
@@ -2055,7 +3288,7 @@ function task(key, t) {
 // views
 function renderLesson(les) {
   const i = LESSONS.indexOf(les), prev = LESSONS[i - 1], next = LESSONS[i + 1];
-  main.innerHTML = `<article class="lesson"><header class="lh"><p class="eyebrow">Lesson ${i + 1} of ${LESSONS.length} · about ${les.min} min</p><h1>${esc(les.title)}</h1><div class="note bridge"><span class="tag">You already know</span><p>${md(les.bridge)}</p></div></header>
+  main.innerHTML = `<article class="lesson"><header class="lh"><p class="eyebrow">${PARTS[les.part || 1]} · Lesson ${i + 1} of ${LESSONS.length} · about ${les.min} min</p><h1>${esc(les.title)}</h1><div class="note bridge"><span class="tag">You already know</span><p>${md(les.bridge)}</p></div></header>
 ${les.blocks.map((b, j) => block(les, b, j)).join('\n')}
 <nav class="pager">${prev ? `<a class="btn" href="#${prev.id}">← Previous</a>` : '<span></span>'}<button type="button" class="btn primary" id="done" data-id="${les.id}" data-next="${next ? next.id : 'cheatsheet'}"><span>${S.done[les.id] ? 'Continue' : 'Mark done and continue'} →</span><small>${next ? 'Next: ' + esc(next.title) : 'Then: the cheat sheet'}</small></button></nav></article>`;
   main.querySelectorAll('[data-steps]').forEach(drawSteps);
@@ -2069,7 +3302,8 @@ function renderCheats() {
 <p id="cheat-none" hidden>No match. Try a shorter word.</p></article>`;
 }
 function drawToc(cur) {
-  toc.innerHTML = `<p class="toc-h">Lessons</p><ol>${LESSONS.map((l, i) => `<li><a href="#${l.id}" class="${l.id === cur ? 'cur ' : ''}${S.done[l.id] ? 'done' : ''}"${l.id === cur ? ' aria-current="page"' : ''}><span class="num">${S.done[l.id] ? '✓' : i + 1}</span><span>${esc(l.title)}</span></a></li>`).join('')}</ol>
+  const item = (l, i) => `<li><a href="#${l.id}" class="${l.id === cur ? 'cur ' : ''}${S.done[l.id] ? 'done' : ''}"${l.id === cur ? ' aria-current="page"' : ''}><span class="num">${S.done[l.id] ? '✓' : i + 1}</span><span>${esc(l.title)}</span></a></li>`;
+  toc.innerHTML = [1, 2].map(p => `<p class="toc-h">${PARTS[p]}</p><ol>${LESSONS.map((l, i) => (l.part || 1) === p ? item(l, i) : '').join('')}</ol>`).join('') + `
 <a href="#cheatsheet" class="cheat${cur === 'cheatsheet' ? ' cur' : ''}"><span class="num">≡</span><span>Cheat sheet</span></a>
 <div class="theme" role="group" aria-label="Theme"><span>Theme</span>${['auto', 'light', 'dark'].map(t => `<button type="button" data-theme-set="${t}" aria-pressed="${S.theme === t}">${t[0].toUpperCase() + t.slice(1)}</button>`).join('')}</div>
 <button type="button" class="reset" id="reset">Reset progress</button>`;
