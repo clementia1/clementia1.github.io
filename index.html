@@ -177,6 +177,8 @@ tr:last-child td{border-bottom:0}
 .cheats a{font:600 13px/1 var(--mono)}
 
 /* theme switch, pager, touch */
+.icon-btn{flex:none;width:36px;height:36px;display:grid;place-items:center;padding:0;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.icon-btn:hover{border-color:var(--muted)}
 .theme{display:flex;align-items:center;gap:4px;margin:18px 10px 0}
 .theme span{margin-right:6px;font:600 11px/1 var(--body);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
 .theme button{font:600 12px/1 var(--body);padding:9px 11px;border-radius:6px;border:1px solid var(--line);background:none;color:var(--muted);cursor:pointer}
@@ -236,6 +238,7 @@ button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
   <button id="menu" type="button" aria-expanded="false" aria-controls="toc">Lessons</button>
   <a class="brand" href="#start"><b>Rust</b> for C#<span class="long"> developers</span></a>
   <div class="prog"><span id="progText">0 / 15</span><span class="bar" aria-hidden="true"><i id="bar"></i></span></div>
+  <button id="themeBtn" type="button" class="icon-btn" aria-label="Switch theme"></button>
 </header>
 <div class="shell">
   <nav id="toc" aria-label="Lessons"></nav>
@@ -1894,16 +1897,31 @@ const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch
 const rootEl = document.documentElement;
 let hostTheme = rootEl.getAttribute('data-theme');
 const picked = () => S.theme === 'light' || S.theme === 'dark';
+const themeBtn = $('#themeBtn');
+const darkQuery = matchMedia('(prefers-color-scheme: dark)');
+const isDark = () => { const a = rootEl.getAttribute('data-theme'); return a ? a === 'dark' : darkQuery.matches; };
+const ICON = p => `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const SUN = ICON('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>');
+const MOON = ICON('<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>');
+function drawThemeBtn() {
+  const label = isDark() ? 'Switch to light theme' : 'Switch to dark theme';
+  themeBtn.innerHTML = isDark() ? SUN : MOON;
+  themeBtn.setAttribute('aria-label', label);
+  themeBtn.title = label;
+}
 function applyTheme() {
   const want = picked() ? S.theme : hostTheme;
   if (!want) rootEl.removeAttribute('data-theme');
   else if (rootEl.getAttribute('data-theme') !== want) rootEl.setAttribute('data-theme', want);
+  drawThemeBtn();
 }
 new MutationObserver(() => {
   const now = rootEl.getAttribute('data-theme');
   if (!picked()) hostTheme = now;
   else if (now !== S.theme) { hostTheme = now; applyTheme(); }
+  drawThemeBtn();
 }).observe(rootEl, { attributes: true, attributeFilter: ['data-theme'] });
+darkQuery.addEventListener('change', drawThemeBtn);
 applyTheme();
 
 // syntax colouring
@@ -2077,6 +2095,7 @@ document.addEventListener('click', e => {
   const t = e.target.closest('button,a');
   if (!t) return;
   if (t.id === 'menu') { const open = toc.classList.toggle('open'); menu.setAttribute('aria-expanded', open); document.body.classList.toggle('lock', open); return; }
+  if (t.id === 'themeBtn') { S.theme = isDark() ? 'light' : 'dark'; save(); applyTheme(); drawToc(current); return; }
   if (t.dataset.themeSet) {
     S.theme = t.dataset.themeSet; save(); applyTheme(); drawToc(current);
     const b = toc.querySelector(`[data-theme-set="${S.theme}"]`); if (b) b.focus();
