@@ -1,1 +1,2055 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"/><link rel="icon" href="/favicon.ico"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="theme-color" content="#000000"/><meta name="description" content="Web site created using create-react-app"/><link rel="apple-touch-icon" href="/logo192.png"/><link rel="manifest" href="/manifest.json"/><title>React App</title><link href="/static/css/2.b3002a99.chunk.css" rel="stylesheet"><link href="/static/css/main.2e773957.chunk.css" rel="stylesheet"></head><body><noscript>You need to enable JavaScript to run this app.</noscript><div id="root"></div><script>!function(e){function t(t){for(var n,a,i=t[0],c=t[1],l=t[2],s=0,p=[];s<i.length;s++)a=i[s],Object.prototype.hasOwnProperty.call(o,a)&&o[a]&&p.push(o[a][0]),o[a]=0;for(n in c)Object.prototype.hasOwnProperty.call(c,n)&&(e[n]=c[n]);for(f&&f(t);p.length;)p.shift()();return u.push.apply(u,l||[]),r()}function r(){for(var e,t=0;t<u.length;t++){for(var r=u[t],n=!0,i=1;i<r.length;i++){var c=r[i];0!==o[c]&&(n=!1)}n&&(u.splice(t--,1),e=a(a.s=r[0]))}return e}var n={},o={1:0},u=[];function a(t){if(n[t])return n[t].exports;var r=n[t]={i:t,l:!1,exports:{}};return e[t].call(r.exports,r,r.exports,a),r.l=!0,r.exports}a.e=function(e){var t=[],r=o[e];if(0!==r)if(r)t.push(r[2]);else{var n=new Promise((function(t,n){r=o[e]=[t,n]}));t.push(r[2]=n);var u,i=document.createElement("script");i.charset="utf-8",i.timeout=120,a.nc&&i.setAttribute("nonce",a.nc),i.src=function(e){return a.p+"static/js/"+({}[e]||e)+"."+{3:"14db45b2"}[e]+".chunk.js"}(e);var c=new Error;u=function(t){i.onerror=i.onload=null,clearTimeout(l);var r=o[e];if(0!==r){if(r){var n=t&&("load"===t.type?"missing":t.type),u=t&&t.target&&t.target.src;c.message="Loading chunk "+e+" failed.\n("+n+": "+u+")",c.name="ChunkLoadError",c.type=n,c.request=u,r[1](c)}o[e]=void 0}};var l=setTimeout((function(){u({type:"timeout",target:i})}),12e4);i.onerror=i.onload=u,document.head.appendChild(i)}return Promise.all(t)},a.m=e,a.c=n,a.d=function(e,t,r){a.o(e,t)||Object.defineProperty(e,t,{enumerable:!0,get:r})},a.r=function(e){"undefined"!=typeof Symbol&&Symbol.toStringTag&&Object.defineProperty(e,Symbol.toStringTag,{value:"Module"}),Object.defineProperty(e,"__esModule",{value:!0})},a.t=function(e,t){if(1&t&&(e=a(e)),8&t)return e;if(4&t&&"object"==typeof e&&e&&e.__esModule)return e;var r=Object.create(null);if(a.r(r),Object.defineProperty(r,"default",{enumerable:!0,value:e}),2&t&&"string"!=typeof e)for(var n in e)a.d(r,n,function(t){return e[t]}.bind(null,n));return r},a.n=function(e){var t=e&&e.__esModule?function(){return e.default}:function(){return e};return a.d(t,"a",t),t},a.o=function(e,t){return Object.prototype.hasOwnProperty.call(e,t)},a.p="/",a.oe=function(e){throw console.error(e),e};var i=this["webpackJsonpdotnet-react2"]=this["webpackJsonpdotnet-react2"]||[],c=i.push.bind(i);i.push=t,i=i.slice();for(var l=0;l<i.length;l++)t(i[l]);var f=c;r()}([])</script><script src="/static/js/2.5dd9c61a.chunk.js"></script><script src="/static/js/main.27fa54c6.chunk.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rust for C# developers</title>
+<meta name="claude:search" content="An interactive Rust course for developers who know C# and TypeScript. Fifteen short lessons put Rust next to the equivalent C# or TypeScript code, step through ownership and borrowing in memory, and check understanding with quick questions and exercises that open in the Rust Playground. Includes a searchable C# to Rust cheat sheet and progress tracking. Also a Rust tutorial, crash course or learning guide.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{
+  /* Layout: sticky top bar, lesson list as a sidebar (a drawer on phones), one reading column.
+     Colour: neutral greys, rust (#b7410e) as the accent and the Rust language colour,
+     violet for C#, blue for TypeScript, green and red only for compiler verdicts. */
+  --bg:#f2f2f0; --surface:#ffffff; --ink:#1d2129; --muted:#5d6672; --line:#d8dbe0;
+  --accent:#b7410e; --accent-soft:#fae8de; --on-accent:#ffffff;
+  --cs:#6b3fd0; --ts:#2664b0;
+  --ok:#187a47; --ok-soft:#e1f3e9; --err:#bd261e; --err-soft:#fbe5e3;
+  --code-bg:#fbfbfa; --tk-k:#9c2a8e; --tk-s:#27712b; --tk-c:#7b8490; --tk-n:#a25800; --tk-t:#1c61b0; --tk-m:#00756a;
+  --display:"Bricolage Grotesque","Avenir Next","Segoe UI",sans-serif;
+  --body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,"Cascadia Code",Consolas,monospace;
+  --top:52px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;
+  --bg:#15171b; --surface:#1d2026; --ink:#e7e9ee; --muted:#9aa3b0; --line:#31363f;
+  --accent:#f08a54; --accent-soft:#3a2518; --on-accent:#1c0f07;
+  --cs:#b49cff; --ts:#7db6f7;
+  --ok:#4fc68c; --ok-soft:#17301f; --err:#ff7f75; --err-soft:#3a1c1a;
+  --code-bg:#111317; --tk-k:#d992dc; --tk-s:#9fd08a; --tk-c:#717a87; --tk-n:#f0a868; --tk-t:#82b4f5; --tk-m:#6fd3c4;}}
+:root[data-theme="dark"]{color-scheme:dark;
+  --bg:#15171b; --surface:#1d2026; --ink:#e7e9ee; --muted:#9aa3b0; --line:#31363f;
+  --accent:#f08a54; --accent-soft:#3a2518; --on-accent:#1c0f07;
+  --cs:#b49cff; --ts:#7db6f7;
+  --ok:#4fc68c; --ok-soft:#17301f; --err:#ff7f75; --err-soft:#3a1c1a;
+  --code-bg:#111317; --tk-k:#d992dc; --tk-s:#9fd08a; --tk-c:#717a87; --tk-n:#f0a868; --tk-t:#82b4f5; --tk-m:#6fd3c4;}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--body);-webkit-text-size-adjust:100%}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button{font-family:inherit}
+code{font:400 .88em var(--mono);background:color-mix(in srgb,var(--ink) 8%,transparent);padding:.1em .35em;border-radius:4px;overflow-wrap:anywhere}
+pre{margin:0}
+pre code{background:none;padding:0;font:inherit;overflow-wrap:normal}
+h1,h2,h3{text-wrap:balance;margin:0}
+p{margin:0}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:5;height:var(--top);display:flex;align-items:center;gap:12px;padding:0 16px;background:var(--surface);border-bottom:1px solid var(--line)}
+.brand{font:700 17px/1.2 var(--display);color:var(--ink);text-decoration:none;margin-right:auto;white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.brand b{color:var(--accent);font-weight:700}
+.prog{flex:none;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar{width:64px;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--accent)}
+@media (max-width:520px){.bar{display:none}}
+#menu{flex:none;font:600 13px/1 var(--body);padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+
+/* shell */
+.shell{display:grid;grid-template-columns:minmax(0,1fr);max-width:1180px;margin:0 auto}
+#toc{display:none;position:fixed;inset:var(--top) 0 0 0;z-index:4;overflow:auto;background:var(--surface);padding:14px 12px 28px}
+#toc.open{display:block}
+.toc-h{font:600 12px/1 var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:6px 10px 10px}
+#toc ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+#toc a{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:14.5px;line-height:1.3}
+#toc a.cur{background:var(--accent-soft);font-weight:600}
+.num{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:600 12px/1 var(--mono);border:1px solid var(--line);color:var(--muted)}
+#toc a.done .num{background:var(--ok);border-color:var(--ok);color:var(--surface)}
+#toc .cheat{margin-top:10px;border-top:1px solid var(--line);border-radius:0 0 8px 8px;padding-top:14px}
+.reset{margin:14px 10px 0;font:400 13px/1 var(--body);color:var(--muted);background:none;border:0;padding:6px 0;text-decoration:underline;cursor:pointer}
+main{min-width:0;padding:24px 16px 72px}
+@media (min-width:900px){
+  .shell{grid-template-columns:272px minmax(0,1fr)}
+  #toc{display:block;position:sticky;inset:auto;top:var(--top);align-self:start;max-height:calc(100vh - var(--top));background:transparent;border-right:1px solid var(--line)}
+  #menu{display:none}
+  main{padding:32px 32px 80px}
+}
+
+/* lesson */
+.lesson{max-width:52rem;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+.lesson>p,.lesson>ul,.lesson>.note,.lh{max-width:43rem}
+.lh{display:flex;flex-direction:column;gap:10px}
+.eyebrow{font:500 13px/1.2 var(--body);color:var(--muted);font-variant-numeric:tabular-nums}
+h1{font:700 clamp(28px,6vw,38px)/1.1 var(--display);letter-spacing:-.01em}
+h2{font:700 21px/1.25 var(--display);margin-top:10px}
+h3{font:600 16px/1.3 var(--body)}
+.tag{flex:none;font:600 11px/1 var(--body);letter-spacing:.07em;text-transform:uppercase}
+.note{display:flex;flex-direction:column;gap:6px;border-left:3px solid var(--line);padding:2px 0 2px 14px}
+.bridge{border-left-color:var(--accent);font-size:17px;line-height:1.55}
+.bridge .tag{color:var(--accent)}
+.trap{border-left-color:var(--err)} .trap .tag{color:var(--err)}
+.tip{border-left-color:var(--ok)} .tip .tag{color:var(--ok)}
+.pts{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:8px}
+
+/* code */
+.stack{display:flex;flex-direction:column;gap:8px;min-width:0}
+.cmp{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+@media (min-width:820px){.cmp{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
+.code{margin:0;min-width:0;border:1px solid var(--line);border-radius:8px;background:var(--code-bg);overflow:hidden}
+.code figcaption{display:flex;align-items:center;gap:6px;min-height:34px;padding:4px 10px;border-bottom:1px solid var(--line);font:600 12px/1 var(--body);color:var(--muted)}
+.lang{display:inline-flex;align-items:center;gap:6px}
+.lang::before,.tab::before{content:"";width:8px;height:8px;border-radius:2px;background:currentColor}
+.rs{color:var(--accent)} .cs{color:var(--cs)} .ts{color:var(--ts)} .sh,.txt{color:var(--muted)}
+.tab{display:inline-flex;align-items:center;gap:6px;font:600 12px/1 var(--body);padding:6px 8px;border-radius:6px;border:1px solid transparent;background:none;cursor:pointer;opacity:.6}
+.tab[aria-pressed="true"]{opacity:1;border-color:var(--line);background:var(--surface)}
+.run{margin-left:auto;font:600 12px/1 var(--body);text-decoration:none;padding:6px 0 6px 8px;white-space:nowrap}
+.code pre{padding:12px;overflow-x:auto;font:400 13px/1.55 var(--mono);tab-size:4;color:var(--ink)}
+.code i,.scode i{font-style:normal}
+i.k{color:var(--tk-k)} i.s{color:var(--tk-s)} i.c{color:var(--tk-c)} i.n{color:var(--tk-n)} i.t{color:var(--tk-t)} i.m{color:var(--tk-m)} i.l,i.a{color:var(--accent)}
+.nl{display:block;counter-increment:l}
+.nl::before{content:counter(l);display:inline-block;width:1.4em;margin-right:1em;text-align:right;color:var(--muted)}
+pre.nums{counter-reset:l}
+.out,.err{border:1px dashed var(--line);border-radius:8px;padding:8px 12px;min-width:0}
+.out pre,.err pre{font:400 13px/1.5 var(--mono);overflow-x:auto}
+.out::before{content:"Output";display:block;font:600 11px/1 var(--body);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.err{border:1px solid var(--line);border-left:3px solid var(--err);background:var(--code-bg)}
+.err-h{display:flex;justify-content:space-between;gap:10px;font:600 11px/1 var(--body);letter-spacing:.07em;text-transform:uppercase;color:var(--err);margin-bottom:8px}
+.err-h a{letter-spacing:0;text-transform:none;font-size:12px;white-space:nowrap}
+.err b.e,.err .e{color:var(--err)} .err .g{color:var(--ts)} .err .hh{color:var(--ok)}
+
+/* tables */
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.45}
+th{text-align:left;font:600 11px/1.2 var(--body);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);padding:10px;border-bottom:1px solid var(--line)}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+
+/* interactive modules */
+.quiz,.task,.steps{display:flex;flex-direction:column;gap:12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:14px;min-width:0}
+.qh{display:flex;flex-direction:column;gap:8px}
+.quiz .tag{color:var(--ts)} .task .tag{color:var(--accent)} .steps .tag{color:var(--cs)}
+.quiz .qh p{font-weight:500}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{text-align:left;width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font:400 15px/1.4 var(--body);color:var(--ink);cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--muted)}
+.opt:disabled{cursor:default;color:var(--ink)}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.wrong{border-color:var(--err);background:var(--err-soft)}
+.opt.right::before{content:"\2713\00a0\00a0";color:var(--ok);font-weight:600}
+.opt.wrong::before{content:"\2717\00a0\00a0";color:var(--err);font-weight:600}
+.why{font-size:15px}
+.acts,.ctl,.pager{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:6px;font:600 14px/1 var(--body);padding:10px 14px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;text-decoration:none}
+.btn:hover:not(:disabled){border-color:var(--muted)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn:disabled{opacity:.45;cursor:default}
+.sol{display:flex;flex-direction:column;gap:8px}
+.sol[hidden]{display:none}
+.sh{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.count{font:500 13px/1 var(--body);color:var(--muted);font-variant-numeric:tabular-nums}
+.scode{font:400 13px/1.6 var(--mono);overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--code-bg);padding:8px 0}
+.ln{display:block;padding:0 12px;border-left:3px solid transparent;min-height:1.6em;opacity:.55}
+.ln.cur{background:var(--accent-soft);border-left-color:var(--accent);opacity:1}
+.mem{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.mem h3{font:600 11px/1 var(--body);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.mem ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.mem li{display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-height:34px;padding:5px 8px;border:1px solid var(--line);border-radius:8px;font-size:13px}
+.mem code{background:none;padding:0}
+.vn{font-weight:600}
+.pill{font:600 11.5px/1 var(--body);padding:4px 7px;border-radius:999px;background:var(--bg);color:var(--muted);display:inline-flex;align-items:center;gap:4px}
+.hid{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--ink);color:var(--surface);font:600 11px/1 var(--mono)}
+.v.owns .pill,.v.shares .pill{background:var(--ok-soft);color:var(--ok)}
+.v.shared .pill{background:color-mix(in srgb,var(--ts) 14%,transparent);color:var(--ts)}
+.v.mut .pill{background:var(--accent-soft);color:var(--accent)}
+.v.moved .vn,.v.dropped .vn,.v.ended .vn,.h.freed code{text-decoration:line-through;color:var(--muted)}
+.h.freed{border-style:dashed}
+.h.freed .hid{background:var(--muted)}
+.snote{min-height:4.8em;font-size:15px}
+.pager{justify-content:space-between;margin-top:14px;padding-top:18px;border-top:1px solid var(--line)}
+.filter{display:flex;flex-direction:column;gap:6px;font:600 12px/1 var(--body);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);max-width:26rem}
+.filter input{font:400 16px/1.2 var(--body);padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);letter-spacing:0;text-transform:none}
+.cheats td:last-child{white-space:nowrap}
+.cheats a{font:600 13px/1 var(--mono)}
+</style>
+</head>
+<body>
+<header class="top">
+  <button id="menu" type="button" aria-expanded="false" aria-controls="toc">Lessons</button>
+  <a class="brand" href="#start"><b>Rust</b> for C# developers</a>
+  <div class="prog"><span id="progText">0 / 15</span><span class="bar" aria-hidden="true"><i id="bar"></i></span></div>
+</header>
+<div class="shell">
+  <nav id="toc" aria-label="Lessons"></nav>
+  <main id="main">
+    <article class="lesson"><header class="lh"><h1>Rust for C# developers</h1><p>Fifteen short lessons that map Rust onto what you know from C# and TypeScript.</p></header></article>
+  </main>
+</div>
+<script>
+const R = String.raw;
+const LESSONS = [];
+const CHEATS = [];
+const L = o => { LESSONS.push(o); };
+
+function wrapMain(src) {
+  return 'fn main() {\n' + src.split('\n').map(l => (l ? '    ' + l : l)).join('\n') + '\n}';
+}
+
+// Full runnable program for a snippet: {src, pre, k, test}
+function program(u) {
+  const s = (u.pre ? u.pre + '\n\n' : '') + u.src;
+  if (u.test || /\bfn main\s*\(/.test(s)) return s;
+  if (u.k === 'items') return s + '\n\nfn main() {}';
+  return wrapMain(s);
+}
+
+function taskCode(t, mid) {
+  return [t.top, mid, t.rest].filter(Boolean).join('\n\n');
+}
+
+// Every Rust snippet of a lesson, with what the compiler is expected to say.
+function units(lesson) {
+  const us = [];
+  lesson.blocks.forEach((b, i) => {
+    const key = lesson.id + ':' + i;
+    if (b.cmp) us.push({ key, src: b.cmp.rs, pre: b.pre, k: b.k, check: b.check || 'ok', out: b.out, showErr: b.showErr, crate: b.crate });
+    else if (b.rs) us.push({ key, src: b.rs, pre: b.pre, k: b.k, check: b.check || 'ok', out: b.out, showErr: b.showErr, crate: b.crate, test: b.test, panics: b.panics });
+    else if (b.steps) us.push({ key, src: b.steps.code, pre: b.steps.pre, check: 'ok', out: b.steps.out });
+    else if (b.quiz && b.quiz.rs) us.push({ key, src: b.quiz.rs, pre: b.quiz.pre, k: b.quiz.k, check: b.quiz.check || 'ok', out: b.quiz.out, panics: b.quiz.panics });
+    else if (b.task) {
+      const t = b.task;
+      us.push({ key: key + ':start', src: taskCode(t, t.todo), check: t.startCheck || 'ok' });
+      us.push({ key: key + ':sol', src: taskCode(t, t.sol), check: 'ok', out: t.out });
+    }
+  });
+  return us;
+}
+
+L({
+id: "start", title: "Setup and toolchain", min: 5,
+bridge: "Cargo is the `dotnet` CLI, NuGet and MSBuild in one tool. The result is a native executable: no runtime to install, no JIT, no GC.",
+blocks: [
+{p: "Each lesson maps one Rust idea onto C# or TypeScript, shows the difference in code, then checks it with a question and a short exercise. Every Rust sample has a **Run** link that opens it in the Rust Playground, so you can start without installing anything."},
+{h: "Tool by tool"},
+{table: {head: [".NET", "Rust", "Notes"], rows: [
+["`dotnet` SDK", "`rustup`", "Installs and updates the compiler and tools"],
+["`dotnet new console`", "`cargo new app`", "Creates `Cargo.toml` and `src/main.rs`"],
+["`dotnet run`", "`cargo run`", "Add `--release` for an optimised build"],
+["`.csproj`", "`Cargo.toml`", "Name, version, dependencies"],
+["NuGet package", "crate, from crates.io", "`cargo add serde` edits `Cargo.toml`"],
+["`dotnet test`", "`cargo test`", "Built in, no test framework package"],
+["Roslyn analyzers", "`cargo clippy`", "The standard linter; its hints teach idioms"],
+["`dotnet format`", "`cargo fmt`", "One official style, almost nothing to configure"],
+]}},
+{h: "Hello"},
+{rs: R`fn main() {
+    let language = "Rust";
+    println!("Hello, {language}!");
+}`, out: "Hello, Rust!"},
+{list: [
+"`fn main()` is the entry point. No class or namespace around it.",
+"`println!` ends in `!` because it is a macro. The format string is checked at compile time.",
+"`{language}` captures a variable, like `$\"{language}\"` in C#. Only plain names work inside the braces. Pass expressions as arguments: `println!(\"{}\", a + b)`.",
+]},
+{h: "Install when you are ready"},
+{code: R`# Linux, macOS, Raspberry Pi OS
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+
+# Windows: run rustup-init.exe from https://rustup.rs
+
+cargo new hello
+cd hello
+cargo run`, lang: "sh"},
+{p: "Editor: VS Code with the rust-analyzer extension, or JetBrains RustRover. On Windows the installer asks for the Visual Studio C++ build tools, which provide the linker."},
+{quiz: {q: "What does `cargo build --release` produce?", opts: [
+"An IL assembly that needs a runtime",
+"A native executable with no VM or GC inside",
+"Bytecode that is compiled on first run"], a: 1,
+why: "Rust compiles ahead of time to machine code. Memory is freed by rules the compiler checks, not by a collector. That is where the small footprint comes from."}},
+{task: {title: "Run your first program", text: "Open the code in the Playground and press Run. Then change it to print `2 + 3 = 5` using two variables `a` and `b`.",
+todo: R`fn main() {
+    let language = "Rust";
+    println!("Hello, {language}!");
+}`,
+sol: R`fn main() {
+    let a = 2;
+    let b = 3;
+    println!("{a} + {b} = {}", a + b);
+}`, out: "2 + 3 = 5"}},
+]});
+
+L({
+id: "basics", title: "Variables, types, expressions", min: 8,
+bridge: "`let` is TypeScript's `const`, and `let mut` is `let`. Types are inferred like `var`. The new idea: almost everything is an expression.",
+blocks: [
+{cmp: {
+cs: R`var count = 0;            // mutable by default
+count += 1;
+const int Max = 10;
+int? missing = null;
+long big = count;         // implicit widening`,
+ts: R`let count = 0;
+count += 1;
+const max = 10;
+let missing: number | null = null;`,
+rs: R`let mut count = 0;        // mutability is opt-in
+count += 1;
+const MAX: i32 = 10;
+let missing: Option<i32> = None;   // there is no null
+let big = count as i64;   // conversions are explicit`}},
+{list: [
+"Immutable by default. Assigning to a plain `let` binding is a compile error.",
+"Integers: `i8` to `i64`, `u8` to `u64`, and `usize` for sizes and indexes. Floats: `f32`, `f64`. Also `bool` and `char` (a 4-byte Unicode scalar).",
+"No implicit numeric conversion, not even `i32` to `i64`. Write `x as i64` or `i64::from(x)`.",
+"Integer overflow panics in debug builds and wraps in release. Pick the behaviour with `checked_add`, `wrapping_add` or `saturating_add`.",
+"Shadowing: `let x = x.trim();` declares a new `x`. It is idiomatic and may change the type.",
+]},
+{h: "Expressions"},
+{cmp: {
+cs: R`var n = 7;
+var label = n % 2 == 0 ? "even" : "odd";
+
+int Square(int x)
+{
+    return x * x;
+}`,
+rs: R`let n = 7;
+let label = if n % 2 == 0 { "even" } else { "odd" };
+
+fn square(x: i32) -> i32 {
+    x * x          // last expression is the result
+}`}},
+{trap: "A trailing semicolon turns an expression into a statement with the value `()`, Rust's `void`. Write `x * x;` in `square` and you get a type mismatch: expected `i32`, found `()`."},
+{h: "Loops and tuples"},
+{rs: R`for i in 0..3 {            // 0, 1, 2. Use 0..=3 to include 3
+    println!("{i}");
+}
+
+let mut n = 0;
+let found = loop {         // while (true), and it can return a value
+    n += 7;
+    if n % 5 == 0 {
+        break n;
+    }
+};
+println!("{found}");
+
+let (x, y) = (1, 2.5);     // tuples destructure like C# tuples`, out: "0\n1\n2\n35"},
+{quiz: {q: "Does this compile?", rs: R`fn main() {
+    let total = 10;
+    total += 5;
+    println!("{total}");
+}`, check: "fail:E0384", opts: ["Yes, it prints 15", "No: `total` is not declared `mut`", "No: the type of `total` is unknown"], a: 1,
+why: "Bindings are immutable unless you write `let mut total`. The type is inferred as `i32`."}},
+{quiz: {q: "What is the value of `x`?", rs: R`let x = {
+    let a = 2;
+    let b = 3;
+    a * b
+};
+println!("{x}");`, out: "6", opts: ["6", "`()`", "Nothing: compile error"], a: 0,
+why: "A block is an expression. Its value is the final expression, written without a semicolon."}},
+{task: {title: "Temperature table", text: "Implement `to_fahrenheit`, then print one line per value for 0, 10, 20 and 30 with a `for` loop. `todo!()` is Rust's `throw new NotImplementedException()`. Note that `c * 9 / 5` will not compile: `9` is an integer and `c` is `f64`.",
+todo: R`fn to_fahrenheit(c: f64) -> f64 {
+    todo!()   // c * 9/5 + 32
+}
+
+fn main() {
+    // print "0°C = 32°F" and so on
+}`,
+sol: R`fn to_fahrenheit(c: f64) -> f64 {
+    c * 9.0 / 5.0 + 32.0
+}
+
+fn main() {
+    for c in [0.0, 10.0, 20.0, 30.0] {
+        println!("{c}°C = {}°F", to_fahrenheit(c));
+    }
+}`, out: "0°C = 32°F\n10°C = 50°F\n20°C = 68°F\n30°C = 86°F"}},
+]});
+
+L({
+id: "ownership", title: "Ownership and moves", min: 10,
+bridge: "In C#, variables share objects and the GC cleans up. In Rust every value has exactly one owner, and it is freed the moment that owner goes out of scope.",
+blocks: [
+{list: [
+"**One owner.** Each value belongs to one variable, field or collection slot.",
+"**Assignment moves.** Assigning or passing a value hands it over. The old variable can no longer be used.",
+"**Scope end frees.** When the owner goes out of scope the value is dropped: memory freed, files closed. Think `using`, applied to everything, automatically.",
+]},
+{cmp: {
+cs: R`var a = new List<int> { 1, 2, 3 };
+var b = a;            // two references, one list
+b.Add(4);
+Console.WriteLine(a.Count);   // 4`,
+rs: R`fn main() {
+    let a = vec![1, 2, 3];
+    let mut b = a;        // the Vec moves from a to b
+    b.push(4);
+    println!("{}", a.len());
+}`}, check: "fail:E0382", showErr: true},
+{p: "Step through what happens in memory:"},
+{steps: {code: R`let a = vec![1, 2, 3];
+let b = a;
+let c = b.clone();
+drop(b);
+// scope ends`, frames: [
+{line: 1, vars: [["a", "owns", 1]], heap: [[1, "[1, 2, 3]"]], note: "`a` owns a heap buffer. The `Vec` itself is three words on the stack: pointer, length, capacity."},
+{line: 2, vars: [["a", "moved"], ["b", "owns", 1]], heap: [[1, "[1, 2, 3]"]], note: "A move copies only those three words. `a` is now off limits, so the buffer still has exactly one owner."},
+{line: 3, vars: [["a", "moved"], ["b", "owns", 1], ["c", "owns", 2]], heap: [[1, "[1, 2, 3]"], [2, "[1, 2, 3]"]], note: "`clone()` is the explicit deep copy: a second buffer with its own owner. Allocations are always visible in the code."},
+{line: 4, vars: [["a", "moved"], ["b", "dropped"], ["c", "owns", 2]], heap: [[1, "[1, 2, 3]", "freed"], [2, "[1, 2, 3]"]], note: "`drop(b)` ends ownership early and frees buffer 1 immediately. No GC, no finalizer queue."},
+{line: 5, vars: [["a", "moved"], ["b", "dropped"], ["c", "dropped"]], heap: [[1, "[1, 2, 3]", "freed"], [2, "[1, 2, 3]", "freed"]], note: "At the closing brace the remaining owners are dropped automatically. Every allocation is freed exactly once."},
+]}},
+{h: "Copy types do not move"},
+{rs: R`let x = 5;
+let y = x;            // i32 is Copy: both stay valid
+println!("{x} {y}");
+
+let s = String::from("hi");
+let t = s.clone();    // heap data needs an explicit clone
+println!("{s} {t}");`, out: "5 5\nhi hi"},
+{p: "`Copy` types behave like C# value types: integers, floats, `bool`, `char`, and tuples or arrays of them. Anything that owns heap memory (`String`, `Vec`, `Box`) moves."},
+{h: "Function calls move too"},
+{rs: R`fn consume(v: Vec<i32>) -> usize {
+    v.len()
+}                               // v is dropped here
+
+fn main() {
+    let data = vec![1, 2, 3];
+    let n = consume(data);      // data moves into the function
+    println!("{n}");
+    // data is gone. The next lesson lends it instead.
+}`, out: "3"},
+{quiz: {q: "Does this compile?", rs: R`fn main() {
+    let s = String::from("hello");
+    let t = s;
+    println!("{t}");
+}`, out: "hello", opts: ["Yes, it prints hello", "No: `s` was moved"], a: 0,
+why: "Moving is fine. Only using `s` after the move would be an error."}},
+{quiz: {q: "Which line is rejected?", rs: R`fn main() {
+    let a = 10;
+    let b = a;
+    let names = vec![String::from("Ann")];
+    let other = names;
+    println!("{a} {b}");
+    println!("{}", names.len());
+}`, check: "fail:E0382", nums: true, opts: ["Line 6: `a` was moved to `b`", "Line 7: `names` was moved to `other`", "Both lines"], a: 1,
+why: "`i32` is `Copy`, so `a` stays valid. `Vec` is not, so `names` moved."}},
+{task: {title: "Fix the use after move", text: "The compiler rejects the last line. Make it compile without changing `print_all`.",
+todo: R`fn print_all(items: Vec<String>) {
+    for item in items {
+        println!("{item}");
+    }
+}
+
+fn main() {
+    let items = vec![String::from("a"), String::from("b")];
+    print_all(items);
+    println!("count: {}", items.len());
+}`, startCheck: "fail:E0382",
+sol: R`fn print_all(items: Vec<String>) {
+    for item in items {
+        println!("{item}");
+    }
+}
+
+fn main() {
+    let items = vec![String::from("a"), String::from("b")];
+    print_all(items.clone());   // works, but copies every string
+    println!("count: {}", items.len());
+}`, out: "a\nb\ncount: 2", note: "Cloning compiles but allocates. The real fix is to lend the data, which is the next lesson."}},
+]});
+
+L({
+id: "borrowing", title: "Borrowing and references", min: 10,
+bridge: "A reference borrows a value without owning it. `&T` is read-only, `&mut T` is exclusive write access. The compiler enforces one rule: many readers or one writer, never both.",
+blocks: [
+{cmp: {
+cs: R`static int Total(List<int> items) => items.Sum();
+
+static void AddOne(List<int> items) => items.Add(1);
+
+var data = new List<int> { 1, 2, 3 };
+AddOne(data);
+Console.WriteLine(Total(data));`,
+rs: R`fn total(items: &Vec<i32>) -> i32 {      // read-only borrow
+    items.iter().sum()
+}
+
+fn add_one(items: &mut Vec<i32>) {       // exclusive borrow
+    items.push(1);
+}
+
+fn main() {
+    let mut data = vec![1, 2, 3];
+    add_one(&mut data);                  // mutation shows at the call site
+    println!("{}", total(&data));
+}`}, out: "7"},
+{list: [
+"`&data` lends. The caller keeps ownership; nothing is copied or freed.",
+"`&mut` appears in the signature and at the call, so mutation is never hidden. C# does this only for `ref`.",
+"A reference can never be null and can never outlive the value it points to.",
+]},
+{h: "The rule, and the bug it prevents"},
+{cmp: {
+cs: R`var list = new List<int> { 1, 2, 3 };
+foreach (var x in list)
+{
+    if (x == 2) list.Add(4);
+}
+// compiles, then throws at runtime:
+// InvalidOperationException
+// "Collection was modified"`,
+rs: R`fn main() {
+    let mut list = vec![1, 2, 3];
+    for x in &list {
+        if *x == 2 {
+            list.push(4);
+        }
+    }
+}`}, check: "fail:E0502", showErr: true},
+{p: "The loop holds a shared borrow of `list`. `push` needs an exclusive one. Same bug as in C#, caught before the program runs."},
+{steps: {code: R`let mut s = String::from("hi");
+let r1 = &s;
+let r2 = &s;
+println!("{r1} {r2}");
+let w = &mut s;
+w.push('!');
+println!("{s}");`, out: "hi hi\nhi!", frames: [
+{line: 1, vars: [["s", "owns", 1]], heap: [[1, "\"hi\""]], note: "`s` owns the string."},
+{line: 2, vars: [["s", "owns", 1], ["r1", "shared", "s"]], heap: [[1, "\"hi\""]], note: "`r1` is a shared borrow: a read-only pointer to `s`."},
+{line: 3, vars: [["s", "owns", 1], ["r1", "shared", "s"], ["r2", "shared", "s"]], heap: [[1, "\"hi\""]], note: "Any number of shared borrows can coexist. While one is alive, nobody can modify `s`."},
+{line: 4, vars: [["s", "owns", 1], ["r1", "ended"], ["r2", "ended"]], heap: [[1, "\"hi\""]], note: "A borrow lasts until its last use, not until the closing brace. This line is the last use of `r1` and `r2`."},
+{line: 5, vars: [["s", "owns", 1], ["r1", "ended"], ["r2", "ended"], ["w", "mut", "s"]], heap: [[1, "\"hi\""]], note: "No other borrow is alive, so an exclusive borrow is allowed. While `w` is in use, `s` cannot even be read directly."},
+{line: 6, vars: [["s", "owns", 1], ["r1", "ended"], ["r2", "ended"], ["w", "mut", "s"]], heap: [[1, "\"hi!\""]], note: "The mutation goes through the exclusive reference."},
+{line: 7, vars: [["s", "owns", 1], ["r1", "ended"], ["r2", "ended"], ["w", "ended"]], heap: [[1, "\"hi!\""]], note: "`w` is not used again, so `s` is free to read."},
+]}},
+{quiz: {q: "Why is this rejected?", rs: R`fn make() -> &String {
+    let s = String::from("temporary");
+    &s
+}`, k: "items", check: "fail:E0106", opts: [
+"`s` is dropped when the function returns, so the reference would dangle",
+"A `String` cannot be borrowed",
+"The function must be marked `mut`"], a: 0,
+why: "Return the `String` itself: `fn make() -> String`. Ownership moves out to the caller and nothing is copied."}},
+{quiz: {q: "Does this compile?", rs: R`fn main() {
+    let mut scores = vec![1, 2, 3];
+    let first = &scores[0];
+    scores.push(4);
+    println!("{first}");
+}`, check: "fail:E0502", opts: ["Yes, it prints 1", "No: `scores` is borrowed by `first` while `push` needs exclusive access"], a: 1,
+why: "`push` may reallocate the buffer and leave `first` pointing at freed memory. Use `first` before the `push`, or copy the value: `let first = scores[0];`."}},
+{task: {title: "Lend instead of clone", text: "Same program as in the last lesson. This time change `print_all` to borrow the list, so no clone is needed.",
+todo: R`fn print_all(items: Vec<String>) {
+    for item in items {
+        println!("{item}");
+    }
+}
+
+fn main() {
+    let items = vec![String::from("a"), String::from("b")];
+    print_all(items);
+    println!("count: {}", items.len());
+}`, startCheck: "fail:E0382",
+sol: R`fn print_all(items: &Vec<String>) {
+    for item in items {
+        println!("{item}");
+    }
+}
+
+fn main() {
+    let items = vec![String::from("a"), String::from("b")];
+    print_all(&items);
+    println!("count: {}", items.len());
+}`, out: "a\nb\ncount: 2"}},
+]});
+
+L({
+id: "strings", title: "Strings and slices", min: 8,
+bridge: "You know this split from `Span<T>`: one type owns the buffer, another is a cheap view into it. `String` and `Vec<T>` own. `&str` and `&[T]` are views.",
+blocks: [
+{table: {head: ["Rust", "Owns the data?", "Closest in C#"], rows: [
+["`String`", "Yes, growable", "`StringBuilder`"],
+["`&str`", "No, a view", "`ReadOnlySpan<char>`"],
+["`Vec<T>`", "Yes, growable", "`List<T>`"],
+["`&[T]`, `&mut [T]`", "No, a view", "`ReadOnlySpan<T>`, `Span<T>`"],
+["`[T; N]`", "Yes, fixed size, stored inline", "a fixed-size array without the heap object"],
+]}},
+{rs: R`fn shout(text: &str) -> String {       // borrow a view, return a new owned String
+    text.to_uppercase()
+}
+
+fn main() {
+    let owned = String::from("hello world");
+    let literal = "hi";                // &'static str, stored in the binary
+
+    println!("{}", shout(&owned));     // &String converts to &str
+    println!("{}", shout(literal));
+
+    let word = &owned[0..5];           // slice: pointer + length, no allocation
+    println!("{word}");
+
+    let mut s = String::new();
+    s.push_str("temp: ");
+    s += &21.5.to_string();
+    let line = format!("{s} C");       // format! builds a String
+    println!("{line}");
+}`, out: "HELLO WORLD\nHI\nhello\ntemp: 21.5 C"},
+{list: [
+"Parameters: take `&str` and `&[T]` rather than `&String` and `&Vec<T>`. They accept owned values, literals and sub-ranges.",
+"Struct fields: start with an owned `String`. Storing `&str` needs lifetimes ([lesson 11](#lifetimes)).",
+"Literal to owned: `\"x\".to_string()`, `String::from(\"x\")` and `\"x\".into()` do the same thing.",
+]},
+{trap: "Strings are UTF-8, not UTF-16. `s.len()` counts bytes, `s[0]` does not compile, and slicing through the middle of a character panics. Use `s.chars()` to work with characters."},
+{rs: R`let s = "héllo";
+println!("{}", s.len());             // bytes: é takes two
+println!("{}", s.chars().count());   // characters
+println!("{:?}", s.chars().nth(1));`, out: "6\n5\nSome('é')"},
+{h: "Slices of a Vec"},
+{rs: R`fn average(values: &[f64]) -> f64 {
+    values.iter().sum::<f64>() / values.len() as f64
+}
+
+fn main() {
+    let readings = vec![20.0, 22.0, 27.0];
+    println!("{}", average(&readings));        // the whole Vec as a slice
+    println!("{}", average(&readings[1..]));   // the last two, no copy
+    println!("{}", average(&[1.0, 2.0]));      // arrays work too
+}`, out: "23\n24.5\n1.5"},
+{quiz: {q: "A function only reads some text. Which parameter type is the most flexible?", opts: ["`String`", "`&String`", "`&str`"], a: 2,
+why: "`&str` accepts a `&String`, a literal or a sub-slice. `String` would take ownership and force callers to clone."}},
+{quiz: {q: "What does this print?", rs: R`println!("{}", "Київ".len());`, out: "8", opts: ["4", "8", "16"], a: 1,
+why: "`len()` is the byte length of the UTF-8 encoding. Each of these four Cyrillic letters takes two bytes."}},
+{task: {title: "First word", text: "Return the text before the first space, or the whole text if there is none. The result is a view into the input, so nothing is allocated. `match` is covered in [lesson 7](#enums); here it handles the two cases of `find`.",
+todo: R`fn first_word(text: &str) -> &str {
+    todo!()   // hint: text.find(' ') returns Option<usize>
+}`,
+sol: R`fn first_word(text: &str) -> &str {
+    match text.find(' ') {
+        Some(i) => &text[..i],
+        None => text,
+    }
+}`,
+rest: R`fn main() {
+    println!("{}", first_word("hello world"));
+    println!("{}", first_word("single"));
+}`, out: "hello\nsingle"}},
+]});
+
+L({
+id: "structs", title: "Structs and methods", min: 8,
+bridge: "A struct is a C# class without inheritance. Data goes in `struct`, behaviour in a separate `impl` block, and the first parameter of each method says how it uses the instance.",
+blocks: [
+{cmp: {
+cs: R`public class Counter
+{
+    private int _count;
+    public string Name { get; }
+
+    public Counter(string name) => Name = name;
+
+    public int Count => _count;
+    public void Increment() => _count++;
+}
+
+var c = new Counter("hits");
+c.Increment();
+Console.WriteLine($"{c.Name}: {c.Count}");`,
+rs: R`pub struct Counter {
+    pub name: String,
+    count: u32,                        // private outside this module
+}
+
+impl Counter {
+    pub fn new(name: &str) -> Self {   // no constructors: new is a convention
+        Self { name: name.to_string(), count: 0 }
+    }
+
+    pub fn count(&self) -> u32 {       // reads
+        self.count
+    }
+
+    pub fn increment(&mut self) {      // mutates
+        self.count += 1;
+    }
+}
+
+fn main() {
+    let mut c = Counter::new("hits");
+    c.increment();
+    println!("{}: {}", c.name, c.count());
+}`}, out: "hits: 1"},
+{table: {head: ["First parameter", "Meaning", "C# analogy"], rows: [
+["`&self`", "Borrows read-only", "A method that changes nothing"],
+["`&mut self`", "Borrows exclusively, may mutate", "An ordinary mutating method"],
+["`self`", "Takes ownership; the instance is consumed", "None. Used for builders and conversions"],
+["(none)", "Associated function: `Counter::new()`", "`static` method"],
+]}},
+{h: "Derive what a record gives you"},
+{rs: R`#[derive(Debug, Clone, PartialEq)]
+struct Point {
+    x: f64,
+    y: f64,
+}
+
+fn main() {
+    let a = Point { x: 1.0, y: 2.0 };
+    let b = Point { y: 5.0, ..a.clone() };   // like: a with { Y = 5 }
+    println!("{a:?}");                        // Debug formatting
+    println!("{}", a == b);
+}`, out: "Point { x: 1.0, y: 2.0 }\nfalse"},
+{list: [
+"Nothing is automatic. A struct has no printing, equality or copying until you derive or implement it.",
+"No inheritance. Share behaviour through traits ([lesson 9](#traits)) and composition.",
+"No overloads or default field values. Write several named constructors: `new`, `with_capacity`, `from_parts`.",
+"`struct UserId(u32);` is a tuple struct: a distinct type around one value with no runtime cost. Good for ids and units.",
+]},
+{quiz: {q: "Does this compile?", rs: R`struct Config {
+    name: String,
+}
+
+impl Config {
+    fn into_name(self) -> String {
+        self.name
+    }
+}
+
+fn main() {
+    let config = Config { name: String::from("prod") };
+    let name = config.into_name();
+    println!("{name} {}", config.name);
+}`, check: "fail:E0382", opts: ["Yes", "No: `into_name` takes `self`, so the call consumes `config`", "No: `name` is a private field"], a: 1,
+why: "A `self` parameter moves the instance into the method. After the call `config` is gone, which is exactly what a conversion wants."}},
+{task: {title: "Rectangle", text: "Add the three methods so `main` compiles and prints an area of 9.",
+top: R`#[derive(Debug)]
+struct Rect {
+    width: f64,
+    height: f64,
+}`,
+todo: R`impl Rect {
+    // fn square(side: f64) -> Self
+    // fn area(&self) -> f64
+    // fn scale(&mut self, factor: f64)
+}`, startCheck: "fail:E0599",
+sol: R`impl Rect {
+    fn square(side: f64) -> Self {
+        Self { width: side, height: side }
+    }
+
+    fn area(&self) -> f64 {
+        self.width * self.height
+    }
+
+    fn scale(&mut self, factor: f64) {
+        self.width *= factor;
+        self.height *= factor;
+    }
+}`,
+rest: R`fn main() {
+    let mut r = Rect::square(2.0);
+    r.scale(1.5);
+    println!("{r:?} area = {}", r.area());
+}`, out: "Rect { width: 3.0, height: 3.0 } area = 9"}},
+]});
+
+L({
+id: "enums", title: "Enums, match and Option", min: 10,
+bridge: "A Rust enum is a TypeScript discriminated union with exhaustiveness enforced by the compiler. `Option<T>` is one of them, and it replaces `null`.",
+blocks: [
+{cmp: {
+cs: R`abstract record Shape;
+record Circle(double Radius) : Shape;
+record Rect(double Width, double Height) : Shape;
+record Empty : Shape;
+
+static double Area(Shape s) => s switch
+{
+    Circle c => Math.PI * c.Radius * c.Radius,
+    Rect r   => r.Width * r.Height,
+    Empty    => 0,
+    // the compiler cannot prove this list is complete
+    _        => throw new ArgumentException(),
+};`,
+ts: R`type Shape =
+  | { kind: "circle"; radius: number }
+  | { kind: "rect"; width: number; height: number }
+  | { kind: "empty" };
+
+function area(s: Shape): number {
+  switch (s.kind) {
+    case "circle": return Math.PI * s.radius ** 2;
+    case "rect":   return s.width * s.height;
+    case "empty":  return 0;
+  }
+}`,
+rs: R`enum Shape {
+    Circle { radius: f64 },
+    Rect { width: f64, height: f64 },
+    Empty,
+}
+
+fn area(s: &Shape) -> f64 {
+    match s {
+        Shape::Circle { radius } => std::f64::consts::PI * radius * radius,
+        Shape::Rect { width, height } => width * height,
+        Shape::Empty => 0.0,
+    }   // leave a variant out and this does not compile
+}
+
+fn main() {
+    println!("{}", area(&Shape::Rect { width: 2.0, height: 3.0 }));
+}`}, out: "6"},
+{p: "Each variant carries its own data, and `match` destructures it. The TypeScript tab is the closer comparison here."},
+{h: "Option instead of null"},
+{cmp: {
+cs: R`static string? FindUser(int id) => id == 1 ? "ann" : null;
+
+var name = FindUser(2);
+var length = name?.Length ?? 0;
+if (name is not null)
+    Console.WriteLine(name.ToUpper());
+Console.WriteLine(length);`,
+ts: R`function findUser(id: number): string | undefined {
+  return id === 1 ? "ann" : undefined;
+}
+
+const name = findUser(2);
+const length = name?.length ?? 0;
+if (name !== undefined) console.log(name.toUpperCase());
+console.log(length);`,
+rs: R`fn find_user(id: u32) -> Option<String> {
+    if id == 1 { Some("ann".to_string()) } else { None }
+}
+
+fn main() {
+    let name = find_user(2);
+    let length = match &name {
+        Some(n) => n.len(),
+        None => 0,
+    };
+    if let Some(n) = &name {          // null check and unwrap in one step
+        println!("{}", n.to_uppercase());
+    }
+    println!("{length}");
+}`}, out: "0"},
+{trap: "`Option<String>` is a different type from `String`. You cannot call string methods on it or pass it on until you have handled `None`, so a NullReferenceException cannot happen."},
+{table: {head: ["C# / TypeScript", "Rust"], rows: [
+["`x ?? fallback`", "`x.unwrap_or(fallback)`"],
+["`x?.Foo()`", "`x.map(|v| v.foo())`"],
+["`x!`", "`x.unwrap()` or `x.expect(\"reason\")`. Panics on `None`"],
+["`if (x is {} v) { }`", "`if let Some(v) = x { }`"],
+["`if (x is null) return;`", "`let Some(v) = x else { return; };`"],
+["`x is null`", "`x.is_none()`"],
+]}},
+{h: "More patterns"},
+{rs: R`fn describe(n: i32) -> &'static str {
+    match n {
+        0 => "zero",
+        1 | 2 | 3 => "small",
+        4..=99 => "medium",
+        _ if n < 0 => "negative",
+        _ => "large",
+    }
+}
+
+fn main() {
+    println!("{} {}", describe(2), describe(-5));
+}`, out: "small negative"},
+{quiz: {q: "Does this compile?", rs: R`enum Status { Active, Suspended, Deleted }
+
+fn label(s: Status) -> &'static str {
+    match s {
+        Status::Active => "active",
+        Status::Suspended => "suspended",
+    }
+}`, k: "items", check: "fail:E0004", opts: ["Yes", "No: `Status::Deleted` is not handled"], a: 1,
+why: "`match` must cover every case. Add a variant later and the compiler lists every `match` that needs updating. That is the main reason to model states as enums."}},
+{quiz: {q: "What does this print?", rs: R`let port: Option<u16> = None;
+println!("{}", port.unwrap_or(8080));`, out: "8080", opts: ["8080", "None", "Nothing: it panics"], a: 0,
+why: "`unwrap_or` is the `??` operator. Plain `unwrap()` would panic here."}},
+{task: {title: "Commands", text: "Implement `run` with a `match` that returns `moving to 3,4`, `saying hi` or `bye`.",
+top: R`enum Command {
+    Move { x: i32, y: i32 },
+    Say(String),
+    Quit,
+}`,
+todo: R`fn run(cmd: &Command) -> String {
+    todo!()
+}`,
+sol: R`fn run(cmd: &Command) -> String {
+    match cmd {
+        Command::Move { x, y } => format!("moving to {x},{y}"),
+        Command::Say(text) => format!("saying {text}"),
+        Command::Quit => "bye".to_string(),
+    }
+}`,
+rest: R`fn main() {
+    let commands = [
+        Command::Move { x: 3, y: 4 },
+        Command::Say("hi".to_string()),
+        Command::Quit,
+    ];
+    for c in &commands {
+        println!("{}", run(c));
+    }
+}`, out: "moving to 3,4\nsaying hi\nbye"}},
+]});
+
+L({
+id: "errors", title: "Errors without exceptions", min: 10,
+bridge: "There are no exceptions. A function that can fail returns `Result<T, E>`, and the `?` operator does what an uncaught exception does: hand the error to the caller. The difference is that every failure point is visible in the code.",
+blocks: [
+{cmp: {
+cs: R`static int ParsePort(string text)
+{
+    var port = int.Parse(text);          // may throw
+    if (port < 1024)
+        throw new ArgumentException("reserved port");
+    return port;
+}
+
+try
+{
+    Console.WriteLine(ParsePort("80"));
+}
+catch (Exception e)
+{
+    Console.WriteLine($"error: {e.Message}");
+}`,
+ts: R`function parsePort(text: string): number {
+  const port = Number.parseInt(text, 10);
+  if (Number.isNaN(port)) throw new Error("not a number");
+  if (port < 1024) throw new Error("reserved port");
+  return port;
+}
+
+try {
+  console.log(parsePort("80"));
+} catch (e) {
+  console.log("error:", e);
+}`,
+rs: R`fn parse_port(text: &str) -> Result<u16, String> {
+    let port: u16 = text.parse().map_err(|e| format!("not a number: {e}"))?;
+    if port < 1024 {
+        return Err("reserved port".to_string());
+    }
+    Ok(port)
+}
+
+fn main() {
+    match parse_port("80") {
+        Ok(port) => println!("{port}"),
+        Err(e) => println!("error: {e}"),
+    }
+}`}, out: "error: reserved port"},
+{list: [
+"`Result<T, E>` is an enum with two variants: `Ok(T)` and `Err(E)`. Ignore one and the compiler warns.",
+"`expr?` means: on `Err`, return it from this function now; on `Ok`, give me the value. It works only in functions that return `Result` or `Option`.",
+"`unwrap()` and `expect(\"reason\")` turn an `Err` into a panic. Fine in tests and prototypes, a smell in production code.",
+"A panic is for bugs: an index out of range, a broken invariant. Expected failures are values.",
+]},
+{h: "Your own error type"},
+{rs: R`use std::fmt;
+use std::num::ParseIntError;
+
+#[derive(Debug)]
+enum ConfigError {
+    Missing(String),
+    BadNumber(ParseIntError),
+}
+
+impl fmt::Display for ConfigError {
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+        match self {
+            ConfigError::Missing(key) => write!(f, "missing key {key}"),
+            ConfigError::BadNumber(e) => write!(f, "bad number: {e}"),
+        }
+    }
+}
+
+impl From<ParseIntError> for ConfigError {     // lets ? convert the error
+    fn from(e: ParseIntError) -> Self {
+        ConfigError::BadNumber(e)
+    }
+}
+
+fn read_timeout(value: Option<&str>) -> Result<u32, ConfigError> {
+    let text = value.ok_or(ConfigError::Missing("timeout".to_string()))?;
+    let seconds = text.parse::<u32>()?;        // ParseIntError becomes ConfigError
+    Ok(seconds)
+}
+
+fn main() {
+    println!("{:?}", read_timeout(Some("30")));
+    println!("{}", read_timeout(Some("abc")).unwrap_err());
+    println!("{}", read_timeout(None).unwrap_err());
+}`, out: "Ok(30)\nbad number: invalid digit found in string\nmissing key timeout"},
+{p: "This is the Rust version of an exception class hierarchy, and callers can `match` on it. Two crates remove the boilerplate: `thiserror` generates `Display` and `From` for library error enums, and `anyhow` gives applications one catch-all error type with context messages."},
+{p: "For small programs, `Box<dyn Error>` accepts any error:"},
+{rs: R`fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let n: i32 = "42".parse()?;
+    println!("{n}");
+    Ok(())
+}`, out: "42"},
+{quiz: {q: "What does `?` do when the value is `Err(e)`?", opts: ["It panics", "It returns the error from the current function, converting it with `From` if needed", "It replaces the error with a default value"], a: 1,
+why: "It is an early return. The conversion step is why one function can use `?` on several different error types."}},
+{quiz: {q: "Does this compile?", rs: R`fn double(text: &str) -> i32 {
+    let n: i32 = text.parse()?;
+    n * 2
+}`, k: "items", check: "fail:E0277", opts: ["Yes", "No: `?` needs the function to return `Result` or `Option`", "No: `parse` cannot produce an `i32`"], a: 1,
+why: "There is nowhere to return the error to. Change the return type to `Result<i32, ParseIntError>` and wrap the result in `Ok(...)`."}},
+{task: {title: "Sum a CSV line", text: "Return the sum of the comma-separated integers, or the first parse error.",
+top: R`use std::num::ParseIntError;`,
+todo: R`fn sum_csv(line: &str) -> Result<i32, ParseIntError> {
+    todo!()   // hint: line.split(','), then part.trim().parse::<i32>()?
+}`,
+sol: R`fn sum_csv(line: &str) -> Result<i32, ParseIntError> {
+    let mut total = 0;
+    for part in line.split(',') {
+        total += part.trim().parse::<i32>()?;
+    }
+    Ok(total)
+}`,
+rest: R`fn main() {
+    println!("{:?}", sum_csv("1, 2, 3"));
+    println!("{}", sum_csv("1, x, 3").is_err());
+}`, out: "Ok(6)\ntrue"}},
+]});
+
+L({
+id: "traits", title: "Traits and generics", min: 10,
+bridge: "A trait is an interface. Two upgrades: you can implement a trait for types you did not write, and generic code over traits compiles to direct calls with no virtual dispatch.",
+blocks: [
+{cmp: {
+cs: R`interface IDescribe
+{
+    string Name { get; }
+    string Describe() => $"<{Name}>";    // default implementation
+}
+
+class Sensor : IDescribe
+{
+    public string Name => "dht22";
+}
+
+static void Print<T>(T item) where T : IDescribe
+    => Console.WriteLine(item.Describe());`,
+ts: R`interface Describe {
+  name(): string;
+}
+
+// structural: any object with name() fits
+function print(item: Describe) {
+  console.log("<" + item.name() + ">");
+}
+
+print({ name: () => "dht22" });`,
+rs: R`trait Describe {
+    fn name(&self) -> String;
+
+    fn describe(&self) -> String {          // default implementation
+        format!("<{}>", self.name())
+    }
+}
+
+struct Sensor;
+
+impl Describe for Sensor {                  // always explicit
+    fn name(&self) -> String {
+        "dht22".to_string()
+    }
+}
+
+impl Describe for i32 {                     // a type you do not own
+    fn name(&self) -> String {
+        format!("number {self}")
+    }
+}
+
+fn print<T: Describe>(item: &T) {
+    println!("{}", item.describe());
+}
+
+fn main() {
+    print(&Sensor);
+    print(&42);
+}`}, out: "<dht22>\n<number 42>"},
+{list: [
+"Implementations are explicit (`impl Trait for Type`), unlike TypeScript's structural matching.",
+"You may implement a trait for a type when you own the trait or the type. That covers what extension methods do, with real polymorphism.",
+"Language features are traits: `+` is `Add`, `==` is `PartialEq`, `{}` formatting is `Display`, `for` uses `Iterator`, cleanup is `Drop`.",
+]},
+{h: "Static or dynamic dispatch"},
+{rs: R`fn total_static(items: &[impl Describe]) -> usize {       // one concrete type
+    items.iter().map(|i| i.name().len()).sum()
+}
+
+fn total_dynamic(items: &[Box<dyn Describe>]) -> usize {   // mixed types
+    items.iter().map(|i| i.name().len()).sum()
+}
+
+fn main() {
+    let mixed: Vec<Box<dyn Describe>> = vec![Box::new(Sensor), Box::new(7)];
+    println!("{}", total_dynamic(&mixed));
+    println!("{}", total_static(&[1, 2, 3]));
+}`, pre: R`trait Describe {
+    fn name(&self) -> String;
+}
+
+struct Sensor;
+
+impl Describe for Sensor {
+    fn name(&self) -> String {
+        "dht22".to_string()
+    }
+}
+
+impl Describe for i32 {
+    fn name(&self) -> String {
+        format!("number {self}")
+    }
+}`, out: "13\n24"},
+{list: [
+"`<T: Trait>` or `impl Trait`: the compiler generates one copy per concrete type, as C# does for generics over structs. Calls are direct and can be inlined.",
+"`dyn Trait`: one function, calls go through a vtable, like calling through an interface reference. Needed for mixed collections, and it lives behind `&` or `Box`.",
+]},
+{table: {head: ["Rust trait", "C# counterpart"], rows: [
+["`Debug`, `Display`", "`ToString()` for developers, for users"],
+["`Clone`, `Copy`", "`ICloneable`, being a value type"],
+["`PartialEq`, `Eq`, `Hash`", "`Equals`, `GetHashCode`"],
+["`PartialOrd`, `Ord`", "`IComparable<T>`"],
+["`Default`", "`default`, parameterless constructor"],
+["`From`, `Into`", "Conversion operators"],
+["`Iterator`", "`IEnumerator<T>`"],
+["`Drop`", "`IDisposable`, called automatically"],
+]}},
+{quiz: {q: "You need one `Vec` holding both `Sensor` and `i32` values, used through `Describe`. Which type?", opts: ["`Vec<impl Describe>`", "`Vec<Box<dyn Describe>>`", "`Vec<T>` where `T: Describe`"], a: 1,
+why: "A `Vec<T>` has a single element type. Mixed types need `dyn` behind a pointer, so every element has the same size."}},
+{quiz: {q: "Does this compile?", rs: R`struct Meters(f64);
+
+fn main() {
+    let a = Meters(1.5);
+    let b = Meters(2.0);
+    let c = a + b;
+}`, check: "fail:E0369", opts: ["Yes", "No: `+` is not defined for `Meters`"], a: 1,
+why: "Operators are traits. Implement `std::ops::Add` for `Meters` and `+` works."}},
+{task: {title: "Implement Display", text: "Make `println!(\"{t}\")` print `21.5°C`. Implementing `Display` also gives you `to_string()`.",
+top: R`use std::fmt;
+
+struct Temperature {
+    celsius: f64,
+}`,
+todo: R`// impl fmt::Display for Temperature { ... }`, startCheck: "fail:E0277",
+sol: R`impl fmt::Display for Temperature {
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+        write!(f, "{}°C", self.celsius)
+    }
+}`,
+rest: R`fn main() {
+    let t = Temperature { celsius: 21.5 };
+    println!("{t}");
+    println!("{}", t.to_string().len());   // bytes, remember?
+}`, out: "21.5°C\n7"}},
+]});
+
+L({
+id: "iterators", title: "Closures, iterators, collections", min: 10,
+bridge: "Iterator chains are LINQ: lazy, composable, finished by a terminal call. They compile down to the same machine code as a hand-written loop.",
+blocks: [
+{cmp: {
+cs: R`var words = new List<string> { "apple", "kiwi", "banana", "fig" };
+
+var result = words
+    .Where(w => w.Length > 3)
+    .Select(w => w.ToUpper())
+    .OrderBy(w => w)
+    .ToList();
+
+var totalLength = words.Sum(w => w.Length);`,
+ts: R`const words = ["apple", "kiwi", "banana", "fig"];
+
+const result = words
+  .filter(w => w.length > 3)
+  .map(w => w.toUpperCase())
+  .sort();
+
+const totalLength = words.reduce((n, w) => n + w.length, 0);`,
+rs: R`let words = vec!["apple", "kiwi", "banana", "fig"];
+
+let mut result: Vec<String> = words
+    .iter()
+    .filter(|w| w.len() > 3)
+    .map(|w| w.to_uppercase())
+    .collect();
+result.sort();                       // sorting works in place, on the Vec
+
+let total_length: usize = words.iter().map(|w| w.len()).sum();
+println!("{result:?} {total_length}");`}, out: "[\"APPLE\", \"BANANA\", \"KIWI\"] 18"},
+{table: {head: ["LINQ", "Rust"], rows: [
+["`Where`, `Select`, `SelectMany`", "`filter`, `map`, `flat_map`"],
+["`Aggregate`", "`fold`"],
+["`Any`, `All`", "`any`, `all`"],
+["`FirstOrDefault(pred)`", "`find(pred)`, returns `Option`"],
+["`Count()`, `Sum()`, `Max()`", "`count()`, `sum()`, `max()`"],
+["`Take`, `Skip`, `Zip`", "`take`, `skip`, `zip`"],
+["`Select((x, i) => ...)`", "`enumerate()`"],
+["`ToList()`, `ToDictionary()`", "`collect()` into `Vec`, `HashMap`, `HashSet`"],
+["`OrderBy`", "`collect()`, then `sort()` or `sort_by_key()`"],
+]}},
+{h: "Three ways to iterate"},
+{table: {head: ["Loop", "Item type", "Afterwards"], rows: [
+["`for x in &v` or `v.iter()`", "`&T`", "`v` is untouched"],
+["`for x in &mut v` or `v.iter_mut()`", "`&mut T`", "items may be modified"],
+["`for x in v` or `v.into_iter()`", "`T`", "`v` is consumed"],
+]}},
+{h: "Closures"},
+{rs: R`let threshold = 10;
+let is_big = |n: &i32| *n > threshold;        // borrows threshold
+let big: Vec<i32> = [5, 12, 30].into_iter().filter(is_big).collect();
+println!("{big:?}");
+
+let mut counter = 0;
+let mut bump = || counter += 1;               // borrows counter mutably
+bump();
+bump();
+println!("{counter}");
+
+let name = String::from("worker");
+let task = move || println!("{name} done");   // move: the closure owns name
+task();`, out: "[12, 30]\n2\nworker done"},
+{list: [
+"Closures capture by reference unless you write `move`. The borrow rules apply to captures as well.",
+"Three closure traits replace `Func` and `Action`: `Fn` reads its captures, `FnMut` mutates them, `FnOnce` consumes them.",
+"Accept a closure with `fn apply(f: impl Fn(i32) -> i32)`. Each closure has its own type, so the call can be inlined.",
+]},
+{h: "HashMap"},
+{rs: R`use std::collections::HashMap;
+
+fn main() {
+    let text = "the quick the lazy the end";
+    let mut counts: HashMap<&str, u32> = HashMap::new();
+    for word in text.split(' ') {
+        *counts.entry(word).or_insert(0) += 1;    // get or add in one lookup
+    }
+    println!("{:?}", counts.get("the"));          // lookups return Option
+    println!("{}", counts.contains_key("fast"));
+}`, out: "Some(3)\nfalse"},
+{quiz: {q: "What does this print?", rs: R`let v = vec![1, 2, 3];
+let doubled = v.iter().map(|x| x * 2);
+println!("{}", v.len());`, out: "3", opts: ["3", "6", "Nothing: `v` is borrowed, so it does not compile"], a: 0,
+why: "The `map` closure never runs. Iterators are lazy until a consumer such as `collect`, `sum` or a `for` loop pulls from them. Reading `v.len()` during a shared borrow is fine."}},
+{quiz: {q: "Does this compile?", rs: R`fn main() {
+    let names = vec![String::from("a"), String::from("b")];
+    for n in names {
+        println!("{n}");
+    }
+    println!("{}", names.len());
+}`, check: "fail:E0382", opts: ["Yes", "No: the `for` loop consumed `names`"], a: 1,
+why: "`for n in names` moves the Vec into the loop. Write `for n in &names` to borrow it."}},
+{task: {title: "Average of the even numbers", text: "Return the average of the even values, or `None` if there are none.",
+todo: R`fn average_even(values: &[i32]) -> Option<f64> {
+    todo!()
+}`,
+sol: R`fn average_even(values: &[i32]) -> Option<f64> {
+    let evens: Vec<i32> = values.iter().copied().filter(|n| n % 2 == 0).collect();
+    if evens.is_empty() {
+        return None;
+    }
+    Some(evens.iter().sum::<i32>() as f64 / evens.len() as f64)
+}`,
+rest: R`fn main() {
+    println!("{:?}", average_even(&[1, 2, 3, 4, 6]));
+    println!("{:?}", average_even(&[1, 3]));
+}`, out: "Some(4.0)\nNone"}},
+]});
+
+L({
+id: "lifetimes", title: "Lifetimes", min: 8,
+bridge: "A lifetime is not a runtime thing. It is a label telling the compiler which input a returned reference came from, so it can check the reference never outlives its source. Most of the time you do not write one.",
+blocks: [
+{p: "C# has no direct equivalent, because the GC keeps anything reachable alive. The nearest idea is the ref-safety rules for `Span<T>` and `ref struct`."},
+{rs: R`fn longer(a: &str, b: &str) -> &str {
+    if a.len() >= b.len() { a } else { b }
+}`, k: "items", check: "fail:E0106", showErr: true},
+{p: "The result is a reference, and the compiler cannot tell which argument it borrows from. Name the relationship:"},
+{rs: R`fn longer<'a>(a: &'a str, b: &'a str) -> &'a str {
+    if a.len() >= b.len() { a } else { b }
+}
+
+fn main() {
+    let first = String::from("lifetime");
+    let result;
+    {
+        let second = String::from("short");
+        result = longer(&first, &second);
+        println!("{result}");      // fine: both inputs are alive
+    }
+    // println!("{result}");       // error: second does not live long enough
+}`, out: "lifetime"},
+{p: "Read `'a` as: the result is valid only while both `a` and `b` are. Annotations never change how long anything lives. They describe it so the compiler can check callers."},
+{h: "When you can skip them"},
+{list: [
+"One reference parameter: the result borrows from it. `fn first_word(s: &str) -> &str`",
+"A method with `&self`: the result borrows from `self`. `fn name(&self) -> &str`",
+"Nothing borrowed is returned: nothing to annotate.",
+]},
+{h: "Structs that hold references"},
+{rs: R`struct Parser<'a> {
+    input: &'a str,          // a Parser cannot outlive the text it points into
+}
+
+impl<'a> Parser<'a> {
+    fn first_token(&self) -> &'a str {
+        self.input.split(' ').next().unwrap_or("")
+    }
+}
+
+fn main() {
+    let text = String::from("GET /index.html");
+    let parser = Parser { input: &text };
+    println!("{}", parser.first_token());
+}`, out: "GET"},
+{tip: "While learning: struct fields own their data (`String`, `Vec<T>`), function parameters borrow (`&str`, `&[T]`). Then explicit lifetimes are rare, mostly for parsers and other zero-copy views."},
+{p: "`'static` means valid for the whole program, like string literals. As a bound, `T: 'static` means the type holds no short-lived borrows. `thread::spawn` requires it."},
+{quiz: {q: "What does `'a` do in `fn pick<'a>(a: &'a str, b: &'a str) -> &'a str`?", opts: [
+"It extends the lifetimes of `a` and `b` so they match",
+"It tells the compiler the result may borrow from either argument",
+"It allocates the result on the heap"], a: 1,
+why: "It is a constraint for the checker and produces no code. Callers must keep both arguments alive for as long as they use the result."}},
+{quiz: {q: "Does this need a lifetime annotation?", rs: R`fn trim_start(text: &str) -> &str {
+    text.trim_start()
+}`, k: "items", opts: ["No: with one reference parameter the answer is unambiguous", "Yes: every returned reference needs one"], a: 0,
+why: "The compiler fills it in. This shortcut is called lifetime elision."}},
+{task: {title: "Value after the colon", text: "Return the trimmed text after the first `:`, or `None`. Add lifetime annotations only if the compiler asks for them.",
+todo: R`fn value_of(line: &str) -> Option<&str> {
+    todo!()   // hint: line.split_once(':')
+}`,
+sol: R`fn value_of(line: &str) -> Option<&str> {
+    let (_, value) = line.split_once(':')?;   // ? works on Option too
+    Some(value.trim())
+}`,
+rest: R`fn main() {
+    println!("{:?}", value_of("host: example.org"));
+    println!("{:?}", value_of("no separator"));
+}`, out: "Some(\"example.org\")\nNone"}},
+]});
+
+L({
+id: "smart-pointers", title: "Shared ownership", min: 9,
+bridge: "A C# object reference is shared, mutable and garbage collected, all at once. Rust splits those properties into separate types, and you opt into each one.",
+blocks: [
+{table: {head: ["Type", "Gives you", "Typical use"], rows: [
+["`Box<T>`", "Heap allocation, one owner", "Recursive types, `dyn Trait`"],
+["`Rc<T>`", "Several owners, one thread, reference counted", "Shared config, graph nodes"],
+["`Arc<T>`", "The same across threads (atomic count)", "Data shared between threads"],
+["`RefCell<T>`", "Mutation through a shared reference; borrow rules checked at runtime", "Inside an `Rc`"],
+["`Mutex<T>`, `RwLock<T>`", "The thread-safe version of that", "Inside an `Arc`"],
+]}},
+{rs: R`use std::cell::RefCell;
+use std::rc::Rc;
+
+struct Account {
+    balance: i64,
+}
+
+fn main() {
+    let shared = Rc::new(RefCell::new(Account { balance: 100 }));
+    let other = Rc::clone(&shared);          // a second handle to the same account
+
+    other.borrow_mut().balance -= 30;        // exclusive borrow, checked at runtime
+    println!("{}", shared.borrow().balance);
+    println!("{}", Rc::strong_count(&shared));
+}`, out: "70\n2"},
+{steps: {pre: R`use std::rc::Rc;`, code: R`let a = Rc::new(String::from("cfg"));
+let b = Rc::clone(&a);
+drop(a);
+drop(b);`, frames: [
+{line: 1, vars: [["a", "shares", 1]], heap: [[1, "\"cfg\"  count 1"]], note: "`Rc::new` puts the value on the heap next to a reference count."},
+{line: 2, vars: [["a", "shares", 1], ["b", "shares", 1]], heap: [[1, "\"cfg\"  count 2"]], note: "`Rc::clone` copies the pointer and increments the count. The string itself is not copied."},
+{line: 3, vars: [["a", "dropped"], ["b", "shares", 1]], heap: [[1, "\"cfg\"  count 1"]], note: "Dropping one handle only decrements the count. The value stays alive for `b`."},
+{line: 4, vars: [["a", "dropped"], ["b", "dropped"]], heap: [[1, "\"cfg\"  count 0", "freed"]], note: "The last handle is gone, the count reaches 0 and the value is freed right there."},
+]}},
+{tip: "`Rc<RefCell<T>>` is the closest thing to an ordinary C# reference. If you need it everywhere, the design is still C#-shaped. Try one owner that lends `&mut` first, or store ids and indexes instead of references."},
+{h: "Box for recursive types"},
+{rs: R`enum Expr {
+    Number(f64),
+    Add(Box<Expr>, Box<Expr>),      // without Box the size would be infinite
+}
+
+fn eval(e: &Expr) -> f64 {
+    match e {
+        Expr::Number(n) => *n,
+        Expr::Add(a, b) => eval(a) + eval(b),
+    }
+}
+
+fn main() {
+    let e = Expr::Add(Box::new(Expr::Number(1.0)), Box::new(Expr::Number(2.5)));
+    println!("{}", eval(&e));
+}`, out: "3.5"},
+{trap: "`Rc` cycles leak: two nodes that point at each other never reach count 0. Make back-references, such as child to parent, a `Weak<T>`."},
+{quiz: {q: "What happens here?", rs: R`use std::cell::RefCell;
+
+fn main() {
+    let cell = RefCell::new(vec![1]);
+    let reader = cell.borrow();
+    cell.borrow_mut().push(2);
+    println!("{}", reader.len());
+}`, panics: true, opts: ["It prints 2", "It does not compile", "It compiles, then panics at runtime"], a: 2,
+why: "`RefCell` moves the readers-or-writer check to runtime. Asking for a mutable borrow while `reader` is alive panics with `RefCell already borrowed`."}},
+{quiz: {q: "Two threads must update one counter. Which type?", opts: ["`Rc<RefCell<u32>>`", "`Arc<Mutex<u32>>`", "`Box<u32>`"], a: 1,
+why: "`Rc` and `RefCell` are not thread-safe, and the compiler refuses to send them to another thread. `Arc` and `Mutex` are the thread-safe pair."}},
+{task: {title: "Two loggers, one list", text: "Implement `log` so both loggers append to the same shared `Vec`.",
+top: R`use std::cell::RefCell;
+use std::rc::Rc;
+
+struct Logger {
+    lines: Rc<RefCell<Vec<String>>>,
+}`,
+todo: R`impl Logger {
+    fn log(&self, text: &str) {
+        todo!()
+    }
+}`,
+sol: R`impl Logger {
+    fn log(&self, text: &str) {
+        self.lines.borrow_mut().push(text.to_string());
+    }
+}`,
+rest: R`fn main() {
+    let lines = Rc::new(RefCell::new(Vec::new()));
+    let a = Logger { lines: Rc::clone(&lines) };
+    let b = Logger { lines: Rc::clone(&lines) };
+    a.log("from a");
+    b.log("from b");
+    println!("{:?}", lines.borrow());
+}`, out: "[\"from a\", \"from b\"]"}},
+]});
+
+L({
+id: "modules", title: "Modules, crates, tests", min: 7,
+bridge: "A crate is an assembly and a module is a namespace. Privacy is per module, with private as the default. Tests live next to the code and need no framework.",
+blocks: [
+{table: {head: ["C#", "Rust"], rows: [
+["Project, assembly", "Crate (`Cargo.toml`)"],
+["Solution", "Workspace"],
+["`namespace A.B`", "`mod a { mod b { } }`, or files `a.rs` and `a/b.rs`"],
+["`using A.B;`", "`use crate::a::b;`"],
+["`private`", "The default: visible in this module and its children"],
+["`internal`", "`pub(crate)`"],
+["`public`", "`pub`"],
+["xUnit, NUnit", "`#[test]` and `cargo test`"],
+["XML doc comments", "`///` in Markdown. Code examples in them run as tests"],
+]}},
+{rs: R`mod geometry {
+    pub struct Circle {
+        pub radius: f64,
+    }
+
+    impl Circle {
+        pub fn area(&self) -> f64 {
+            square(self.radius) * std::f64::consts::PI
+        }
+    }
+
+    fn square(x: f64) -> f64 {      // private: only geometry can call it
+        x * x
+    }
+}
+
+use geometry::Circle;
+
+fn main() {
+    let c = Circle { radius: 1.0 };
+    println!("{:.2}", c.area());
+    // geometry::square(2.0);       // error: function square is private
+}`, out: "3.14"},
+{h: "Modules as files"},
+{code: R`src/
+  main.rs           crate root, contains:  mod geometry;
+  geometry.rs       the body of module geometry, contains:  pub mod shapes;
+  geometry/
+    shapes.rs       module geometry::shapes`, lang: "txt"},
+{list: [
+"Files are not discovered automatically. A file belongs to the crate only when a parent module declares it with `mod name;`.",
+"`use` only shortens paths, like `using`.",
+"`crate::` is the crate root, `super::` the parent module.",
+]},
+{h: "Tests"},
+{rs: R`pub fn add(a: i32, b: i32) -> i32 {
+    a + b
+}
+
+#[cfg(test)]                 // compiled only for cargo test
+mod tests {
+    use super::*;
+
+    #[test]
+    fn adds_numbers() {
+        assert_eq!(add(2, 3), 5);
+    }
+
+    #[test]
+    #[should_panic]
+    fn overflow_panics_in_debug() {
+        add(i32::MAX, 1);
+    }
+}`, test: true},
+{p: "Unit tests sit in the same file and can reach private functions. Integration tests go in a top-level `tests/` folder and see only the public API."},
+{quiz: {q: "`fn helper()` is declared without `pub` inside `mod a`. Who can call it?", opts: ["Code in `a` and in modules nested inside `a`", "Any code in the same file", "Any code in the same crate"], a: 0,
+why: "Privacy follows the module tree, not files or classes. For crate-wide access write `pub(crate) fn helper()`."}},
+{task: {title: "Open the module", text: "Add `pub` in the right places so `main` compiles. Keep the `balance` field private.",
+todo: R`mod bank {
+    struct Account {
+        balance: i64,
+    }
+
+    impl Account {
+        fn open(initial: i64) -> Account {
+            Account { balance: initial }
+        }
+
+        fn balance(&self) -> i64 {
+            self.balance
+        }
+    }
+}
+
+fn main() {
+    let acc = bank::Account::open(50);
+    println!("{}", acc.balance());
+}`, startCheck: "fail:E0603",
+sol: R`mod bank {
+    pub struct Account {
+        balance: i64,
+    }
+
+    impl Account {
+        pub fn open(initial: i64) -> Account {
+            Account { balance: initial }
+        }
+
+        pub fn balance(&self) -> i64 {
+            self.balance
+        }
+    }
+}
+
+fn main() {
+    let acc = bank::Account::open(50);
+    println!("{}", acc.balance());
+}`, out: "50"}},
+]});
+
+L({
+id: "concurrency", title: "Threads and async", min: 10,
+bridge: "The ownership rules are also the thread-safety rules: a data race is a compile error. `async` and `await` look like C#, with one big difference. A future does nothing until it is awaited.",
+blocks: [
+{cmp: {
+cs: R`var counter = 0;
+var gate = new object();
+
+var tasks = Enumerable.Range(0, 4).Select(_ => Task.Run(() =>
+{
+    for (var i = 0; i < 1000; i++)
+        lock (gate) { counter++; }   // forget the lock: silent data race
+}));
+
+await Task.WhenAll(tasks);
+Console.WriteLine(counter);`,
+rs: R`use std::sync::{Arc, Mutex};
+use std::thread;
+
+fn main() {
+    let counter = Arc::new(Mutex::new(0));   // the Mutex owns the data
+
+    let handles: Vec<_> = (0..4)
+        .map(|_| {
+            let counter = Arc::clone(&counter);
+            thread::spawn(move || {
+                for _ in 0..1000 {
+                    *counter.lock().unwrap() += 1;
+                }
+            })
+        })
+        .collect();
+
+    for h in handles {
+        h.join().unwrap();
+    }
+    println!("{}", *counter.lock().unwrap());
+}`}, out: "4000"},
+{list: [
+"`Mutex<T>` wraps the data. The only way to the value is `lock()`, and the lock is released when the guard goes out of scope. You cannot forget either step.",
+"`Send` and `Sync` are marker traits the compiler works out for every type: safe to move to another thread, safe to share between threads. `Rc` and `RefCell` are neither.",
+"`std::sync::mpsc::channel()` is the counterpart of `System.Threading.Channels`. Sending a value moves it, so the sender cannot touch it afterwards.",
+]},
+{quiz: {q: "Does this compile?", rs: R`use std::rc::Rc;
+use std::thread;
+
+fn main() {
+    let data = Rc::new(5);
+    let handle = thread::spawn(move || {
+        println!("{data}");
+    });
+    handle.join().unwrap();
+}`, check: "fail:E0277", opts: ["Yes, it prints 5", "No: `Rc` cannot be sent to another thread"], a: 1,
+why: "The reference count in `Rc` is not atomic, so `Rc` is not `Send`. Switch to `Arc` and it compiles."}},
+{h: "Async"},
+{cmp: {
+cs: R`static async Task<string> FetchAsync(string name)
+{
+    await Task.Delay(100);
+    return $"{name} done";
+}
+
+var a = FetchAsync("a");     // already running
+var b = FetchAsync("b");
+var results = await Task.WhenAll(a, b);
+Console.WriteLine(string.Join(", ", results));`,
+ts: R`async function fetchIt(name: string): Promise<string> {
+  await new Promise(r => setTimeout(r, 100));
+  return name + " done";
+}
+
+const a = fetchIt("a");      // already running
+const b = fetchIt("b");
+const results = await Promise.all([a, b]);
+console.log(results.join(", "));`,
+rs: R`use std::time::Duration;
+use tokio::time::sleep;
+
+async fn fetch(name: &str) -> String {
+    sleep(Duration::from_millis(100)).await;   // await is postfix
+    format!("{name} done")
+}
+
+#[tokio::main]                                 // the runtime is a library
+async fn main() {
+    let a = fetch("a");                        // nothing runs yet
+    let b = fetch("b");
+    let (ra, rb) = tokio::join!(a, b);         // both run concurrently here
+    println!("{ra}, {rb}");
+}`}, crate: "tokio", out: "a done, b done"},
+{table: {head: ["C#", "Rust"], rows: [
+["`Task<T>`, starts immediately", "`impl Future<Output = T>`, inert until awaited or spawned"],
+["Scheduler and thread pool built in", "You pick a runtime crate. `tokio` is the usual choice"],
+["`await x`", "`x.await`"],
+["`Task.Run(...)`", "`tokio::spawn(...)`"],
+["`Task.WhenAll`, `Task.WhenAny`", "`tokio::join!`, `tokio::select!`"],
+["`Task.Delay`", "`tokio::time::sleep`"],
+["`CancellationToken`", "Drop the future. It is cancelled at the `.await` where it was paused"],
+]}},
+{trap: "Calling an `async fn` without `.await` runs none of it. The compiler warns that futures do nothing unless awaited, so do not ignore warnings."},
+{trap: "Do not block inside async code: no `std::thread::sleep`, no long CPU loops. They stall the runtime's worker thread. Use the async version, or `tokio::task::spawn_blocking`."},
+{quiz: {q: "After `let f = fetch(\"a\");` with no `.await`, how much of `fetch` has run?", opts: ["Up to its first `.await`, as with a C# `Task`", "Nothing", "All of it, on a background thread"], a: 1,
+why: "Rust futures are lazy state machines. They make progress only when awaited or handed to the runtime with `tokio::spawn`."}},
+{task: {title: "Fan in with a channel", text: "Spawn three threads. Thread `id` sends `id * 10` through its own clone of `tx`. Then drop the original `tx`, or the receiving loop waits forever. Expected output: 30.",
+todo: R`use std::sync::mpsc;
+use std::thread;
+
+fn main() {
+    let (tx, rx) = mpsc::channel::<i32>();
+
+    todo!();   // spawn the threads, then drop(tx)
+
+    let total: i32 = rx.iter().sum();
+    println!("{total}");
+}`,
+sol: R`use std::sync::mpsc;
+use std::thread;
+
+fn main() {
+    let (tx, rx) = mpsc::channel::<i32>();
+
+    for id in 0..3 {
+        let tx = tx.clone();
+        thread::spawn(move || {
+            tx.send(id * 10).unwrap();
+        });
+    }
+    drop(tx);   // rx.iter() ends when every sender is gone
+
+    let total: i32 = rx.iter().sum();
+    println!("{total}");
+}`, out: "30"}},
+]});
+
+L({
+id: "next", title: "Practice and next steps", min: 15,
+bridge: "You now have the whole map. The rest is practice: the borrow checker stops feeling like an obstacle after a few hundred lines of your own code.",
+blocks: [
+{task: {title: "Capstone: count log levels", text: "Fill in the two functions. This uses ownership, `Option`, `match`, iterators and `HashMap` together.",
+top: R`use std::collections::HashMap;
+
+#[derive(Debug, PartialEq, Eq, Hash, Clone, Copy)]
+enum Level {
+    Info,
+    Warn,
+    Error,
+}`,
+todo: R`fn parse_level(line: &str) -> Option<Level> {
+    todo!()   // "[WARN] disk at 91%" gives Some(Level::Warn)
+}
+
+fn count_levels(log: &str) -> HashMap<Level, usize> {
+    todo!()   // skip lines that do not parse
+}`,
+sol: R`fn parse_level(line: &str) -> Option<Level> {
+    let end = line.find(']')?;
+    match line.get(1..end)? {
+        "INFO" => Some(Level::Info),
+        "WARN" => Some(Level::Warn),
+        "ERROR" => Some(Level::Error),
+        _ => None,
+    }
+}
+
+fn count_levels(log: &str) -> HashMap<Level, usize> {
+    let mut counts = HashMap::new();
+    for level in log.lines().filter_map(parse_level) {
+        *counts.entry(level).or_insert(0) += 1;
+    }
+    counts
+}`,
+rest: R`fn main() {
+    let log = "[INFO] started\n[WARN] disk at 91%\n[ERROR] write failed\n[INFO] retry\nnoise";
+    let counts = count_levels(log);
+    println!("{:?}", counts.get(&Level::Info));
+    println!("{:?}", counts.get(&Level::Error));
+}`, out: "Some(2)\nSome(1)"}},
+{h: "Take it to your machine"},
+{list: [
+"`cargo new logcount`, paste the code into `src/main.rs`, then `cargo run`.",
+"Read a real file: take the path from `std::env::args()` and load it with `std::fs::read_to_string(path)?`.",
+"Run `cargo clippy`. Its suggestions teach idiomatic Rust faster than any tutorial.",
+"On a Raspberry Pi: install rustup on the Pi and run `cargo build --release` there. Cross-compiling from a PC can wait.",
+]},
+{h: "When you are stuck"},
+{list: [
+"Read the whole compiler error. The `help:` line usually contains the fix, and `rustc --explain E0382` gives the long version.",
+"Fighting the borrow checker? Clone first and optimise later. `.clone()` is fine while learning.",
+"If everything turns into `Rc<RefCell<...>>`, restructure: one owner, pass `&mut` down the call chain.",
+]},
+{h: "Where to read more"},
+{list: [
+"[The Rust Programming Language](https://doc.rust-lang.org/book/): the official book. Chapters 4, 10 and 15 go deeper on ownership, lifetimes and smart pointers.",
+"[Rustlings](https://github.com/rust-lang/rustlings): small broken programs to fix in your editor.",
+"[Rust by Example](https://doc.rust-lang.org/rust-by-example/): short runnable samples per topic.",
+"[Standard library docs](https://doc.rust-lang.org/std/): searchable, with examples on almost every method.",
+"The [cheat sheet](#cheatsheet) in this course, for quick lookups.",
+]},
+]});
+
+CHEATS.push(
+["`var x = 1;`", "`let mut x = 1;`", "basics"],
+["`const` (TS), readonly local", "`let x = 1;`", "basics"],
+["`int`, `long`, `byte`, `nuint`", "`i32`, `i64`, `u8`, `usize`", "basics"],
+["`double`, `float`", "`f64`, `f32`", "basics"],
+["`(long)x`", "`x as i64`, `i64::from(x)`", "basics"],
+["`cond ? a : b`", "`if cond { a } else { b }`", "basics"],
+["`for (var i = 0; i < n; i++)`", "`for i in 0..n`", "basics"],
+["`while (true)`", "`loop`", "basics"],
+["`(int, string)` tuple", "`(i32, String)`", "basics"],
+["`void`", "`()`", "basics"],
+["`Console.WriteLine($\"{x}\")`", "`println!(\"{x}\")`", "start"],
+["`$\"{x}\"` into a string", "`format!(\"{x}\")`", "strings"],
+["`throw new NotImplementedException()`", "`todo!()`", "basics"],
+["`Debug.Assert`", "`assert!`, `assert_eq!`", "modules"],
+["reference assignment `b = a`", "move; `a.clone()` for a copy", "ownership"],
+["value type, `readonly struct`", "`#[derive(Clone, Copy)]`", "ownership"],
+["`using` / `IDisposable`", "`Drop`, runs at scope end", "ownership"],
+["`in` / `ref` parameter", "`&T` / `&mut T`", "borrowing"],
+["`string`", "`String` (owned), `&str` (view)", "strings"],
+["`StringBuilder.Append`", "`s.push_str(\"...\")`", "strings"],
+["`List<T>`", "`Vec<T>`", "strings"],
+["`ReadOnlySpan<T>` / `Span<T>`", "`&[T]` / `&mut [T]`", "strings"],
+["`s.Length` (UTF-16 units)", "`s.len()` (UTF-8 bytes), `s.chars().count()`", "strings"],
+["`class`", "`struct` + `impl`", "structs"],
+["`record`", "`#[derive(Debug, Clone, PartialEq)] struct`", "structs"],
+["constructor", "`fn new(...) -> Self`", "structs"],
+["`static` method", "associated function `Type::f()`", "structs"],
+["`a with { X = 1 }`", "`Type { x: 1, ..a }`", "structs"],
+["discriminated union (TS)", "`enum` with data", "enums"],
+["`switch` expression", "`match`", "enums"],
+["`T?`, `null`, `undefined`", "`Option<T>`, `None`", "enums"],
+["`x ?? y`", "`x.unwrap_or(y)`", "enums"],
+["`x?.M()`", "`x.map(|v| v.m())`", "enums"],
+["`x is T t`", "`if let Pattern = x`", "enums"],
+["`throw`", "`return Err(e)`", "errors"],
+["`try` / `catch`", "`match result { Ok(v) => ..., Err(e) => ... }`", "errors"],
+["exception propagating up", "`?`", "errors"],
+["custom exception class", "error `enum` + `Display` + `From`", "errors"],
+["`interface`", "`trait`", "traits"],
+["extension method", "trait implemented for the type", "traits"],
+["`where T : IFoo`", "`<T: Foo>` or `where T: Foo`", "traits"],
+["interface-typed reference", "`&dyn Trait`, `Box<dyn Trait>`", "traits"],
+["`ToString()`", "`Display` trait, `.to_string()`", "traits"],
+["`Equals` / `GetHashCode`", "`#[derive(PartialEq, Eq, Hash)]`", "traits"],
+["`default(T)`", "`T::default()`", "traits"],
+["operator overload", "`impl std::ops::Add for T`", "traits"],
+["lambda `x => x + 1`", "`|x| x + 1`", "iterators"],
+["`Func<int, int>`", "`impl Fn(i32) -> i32`", "iterators"],
+["`Where` / `Select` / `ToList`", "`filter` / `map` / `collect`", "iterators"],
+["`foreach (var x in xs)`", "`for x in &xs`", "iterators"],
+["`IEnumerable<T>`", "`impl Iterator<Item = T>`", "iterators"],
+["`Dictionary<K, V>`", "`HashMap<K, V>`", "iterators"],
+["`dict.TryGetValue(k, out v)`", "`map.get(&k)` returns `Option<&V>`", "iterators"],
+["lifetime of a `Span<T>`", "`'a` annotations", "lifetimes"],
+["ordinary object reference", "`Rc<RefCell<T>>` (one thread)", "smart-pointers"],
+["`WeakReference<T>`", "`Weak<T>`", "smart-pointers"],
+["`namespace` / `using`", "`mod` / `use`", "modules"],
+["`internal`", "`pub(crate)`", "modules"],
+["NuGet package, `.csproj`", "crate, `Cargo.toml`", "start"],
+["`[Fact]` / `[Test]`", "`#[test]`", "modules"],
+["`lock (gate) { }`", "`mutex.lock().unwrap()`", "concurrency"],
+["`Task<T>`, `Promise<T>`", "`impl Future<Output = T>`", "concurrency"],
+["`await x`", "`x.await`", "concurrency"],
+["`Task.Run`", "`thread::spawn`, `tokio::spawn`", "concurrency"],
+["`Channel<T>`", "`std::sync::mpsc::channel()`", "concurrency"]
+);
+
+const ERR = {"ownership:1":"error[E0382]: borrow of moved value: `a`\n --> src/main.rs:5:20\n  |\n2 |     let a = vec![1, 2, 3];\n  |         - move occurs because `a` has type `Vec<i32>`, which does not implement the `Copy` trait\n3 |     let mut b = a;        // the Vec moves from a to b\n  |                 - value moved here\n4 |     b.push(4);\n5 |     println!(\"{}\", a.len());\n  |                    ^ value borrowed here after move\n  |\nhelp: consider cloning the value if the performance cost is acceptable\n  |\n3 |     let mut b = a.clone();        // the Vec moves from a to b\n  |                  ++++++++","borrowing:3":"error[E0502]: cannot borrow `list` as mutable because it is also borrowed as immutable\n --> src/main.rs:5:13\n  |\n3 |     for x in &list {\n  |              -----\n  |              |\n  |              immutable borrow occurs here\n  |              immutable borrow later used here\n4 |         if *x == 2 {\n5 |             list.push(4);\n  |             ^^^^^^^^^^^^ mutable borrow occurs here","lifetimes:1":"error[E0106]: missing lifetime specifier\n --> src/main.rs:1:32\n  |\n1 | fn longer(a: &str, b: &str) -> &str {\n  |              ----     ----     ^ expected named lifetime parameter\n  |\n  = help: this function's return type contains a borrowed value, but the signature does not say whether it is borrowed from `a` or `b`\nhelp: consider introducing a named lifetime parameter\n  |\n1 | fn longer<'a>(a: &'a str, b: &'a str) -> &'a str {\n  |          ++++     ++          ++          ++"};
+
+</script>
+<script>
+const $ = (s, e = document) => e.querySelector(s);
+const main = $('#main'), toc = $('#toc'), menu = $('#menu');
+const NAMES = { rs: 'Rust', cs: 'C#', ts: 'TypeScript', sh: 'Shell', txt: 'Files' };
+const PLAY = 'https://play.rust-lang.org/?version=stable&mode=debug&edition=2024&code=';
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+// inline markup: `code`, **bold**, [text](url)
+function md(s) {
+  return s.split('`').map((t, i) => i % 2 ? '<code>' + esc(t) + '</code>' :
+    esc(t).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+      .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, a, u) => u[0] === '#' ? `<a href="${u}">${a}</a>` : `<a href="${u}" target="_blank" rel="noopener">${a}</a>`)
+  ).join('');
+}
+
+// saved progress: one browser only
+const KEY = 'rust-for-csharp-v1';
+let S = { done: {}, quiz: {}, pref: 'cs', last: '' };
+try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(S, JSON.parse(raw)); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+
+// syntax colouring
+const words = s => new Set(s.split(' '));
+const KW = {
+  rs: words('as async await break const continue crate dyn else enum false fn for if impl in let loop match mod move mut pub ref return self Self static struct super trait true type unsafe use where while'),
+  cs: words('abstract as async await bool break case catch class const continue default double else false finally for foreach get if in int interface is long namespace new not null object out private public readonly record ref return set static string struct switch this throw true try using var void when where while with'),
+  ts: words('as async await boolean break case catch class const continue default else export false finally for function if import in interface let new null number of return string switch this throw true try type typeof undefined var void while'),
+};
+const PRIM = words('i8 i16 i32 i64 i128 isize u8 u16 u32 u64 u128 usize f32 f64 bool char str');
+const RE_RS = /(\/\/[^\n]*|\/\*[\s\S]*?\*\/)|("(?:\\.|[^"\\])*")|('(?:\\.|[^'\\])')|('[a-z_]\w*)|(#!?\[[^\]\n]*\])|(\b\d[\d_]*(?:\.\d+)?\w*)|(\b[A-Za-z_]\w*(?:!(?!=))?)/g;
+const RE_C = /(\/\/[^\n]*|\/\*[\s\S]*?\*\/)|("(?:\\.|[^"\\])*")|()()()(\b\d[\d_]*(?:\.\d+)?\w*)|(\b[A-Za-z_]\w*)/g;
+function hl(src, lang) {
+  if (!KW[lang]) return esc(src).replace(/^(#.*)$/gm, '<i class="c">$1</i>');
+  const rs = lang === 'rs', re = rs ? RE_RS : RE_C;
+  re.lastIndex = 0;
+  let out = '', last = 0, m;
+  while ((m = re.exec(src))) {
+    out += esc(src.slice(last, m.index)); last = re.lastIndex;
+    const t = m[0]; let c = '';
+    if (m[1]) c = 'c'; else if (m[2] || m[3]) c = 's'; else if (m[4]) c = 'l'; else if (m[5]) c = 'a'; else if (m[6]) c = 'n';
+    else if (KW[lang].has(t)) c = 'k'; else if (rs && t.endsWith('!')) c = 'm';
+    else if (/^[A-Z]/.test(t) || (rs && PRIM.has(t))) c = 't';
+    out += c ? `<i class="${c}">${esc(t)}</i>` : esc(t);
+  }
+  return out + esc(src.slice(last));
+}
+function hlErr(text) {
+  return text.split('\n').map(raw => {
+    const l = esc(raw);
+    if (/^error/.test(raw)) return `<b class="e">${l}</b>`;
+    if (/^(help|note)/.test(raw)) return l.replace(/^(\w+)/, '<b class="hh">$1</b>');
+    return l.replace(/^(\s*\d*\s*)(\||--&gt;|=)(.*)$/, (m, a, b, c) => {
+      let rest = c;
+      if (b === '|' && !/\d/.test(a) && c.trim()) {
+        if (c.includes('^')) rest = c.replace(/(\^.*)$/, '<span class="e">$1</span>');
+        else rest = `<span class="${/^\s*[+~]/.test(c) ? 'hh' : 'g'}">${c}</span>`;
+      }
+      return `<span class="g">${a}${b}</span>${rest}`;
+    });
+  }).join('\n');
+}
+
+// building blocks
+const CM = {}, ST = {}, QZ = {}, TK = {};
+const playUrl = u => PLAY + encodeURIComponent(program(u));
+function fig(src, lang, o = {}) {
+  const run = o.unit ? `<a class="run" href="${esc(playUrl(o.unit))}" target="_blank" rel="noopener">${o.runLabel || 'Run'} ↗</a>` : '';
+  const body = o.nums ? hl(src, lang).split('\n').map(l => `<span class="nl">${l}</span>`).join('') : hl(src, lang);
+  return `<figure class="code"><figcaption><span class="lang ${lang}">${NAMES[lang]}</span>${run}</figcaption><pre${o.nums ? ' class="nums"' : ''}><code>${body}</code></pre></figure>`;
+}
+function otherPane(key, c) {
+  const langs = ['cs', 'ts'].filter(l => c[l]);
+  const cur = langs.includes(S.pref) ? S.pref : langs[0];
+  const head = langs.length > 1
+    ? langs.map(l => `<button type="button" class="tab ${l}" data-lang="${l}" aria-pressed="${l === cur}">${NAMES[l]}</button>`).join('')
+    : `<span class="lang ${cur}">${NAMES[cur]}</span>`;
+  return `<figure class="code" data-cmp="${key}"><figcaption>${head}</figcaption><pre><code>${hl(c[cur], cur)}</code></pre></figure>`;
+}
+const outBox = t => `<div class="out"><pre>${esc(t)}</pre></div>`;
+function errBox(t) {
+  const code = (t.match(/error\[(E\d+)\]/) || [])[1];
+  const link = code ? `<a href="https://doc.rust-lang.org/error_codes/${code}.html" target="_blank" rel="noopener">About ${code} ↗</a>` : '';
+  return `<div class="err"><div class="err-h"><span>Compiler says</span>${link}</div><pre>${hlErr(t)}</pre></div>`;
+}
+const after = (b, key) => (b.out !== undefined ? outBox(b.out) : '') + (b.showErr && ERR[key] ? errBox(ERR[key]) : '');
+const note = (cls, tag, text) => `<div class="note ${cls}"><span class="tag">${tag}</span><p>${md(text)}</p></div>`;
+
+function block(les, b, i) {
+  const key = les.id + ':' + i;
+  if (b.p) return `<p>${md(b.p)}</p>`;
+  if (b.h) return `<h2>${md(b.h)}</h2>`;
+  if (b.list) return `<ul class="pts">${b.list.map(x => `<li>${md(x)}</li>`).join('')}</ul>`;
+  if (b.trap) return note('trap', 'Trap', b.trap);
+  if (b.tip) return note('tip', 'Tip', b.tip);
+  if (b.table) return `<div class="tw"><table><thead><tr>${b.table.head.map(h => `<th>${md(h)}</th>`).join('')}</tr></thead><tbody>${b.table.rows.map(r => `<tr>${r.map(c => `<td>${md(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  if (b.code) return fig(b.code, b.lang);
+  if (b.cmp) {
+    CM[key] = b.cmp;
+    return `<div class="stack"><div class="cmp">${otherPane(key, b.cmp)}${fig(b.cmp.rs, 'rs', { unit: { src: b.cmp.rs, pre: b.pre, k: b.k } })}</div>${after(b, key)}</div>`;
+  }
+  if (b.rs) return `<div class="stack">${fig(b.rs, 'rs', { unit: { src: b.rs, pre: b.pre, k: b.k, test: b.test } })}${after(b, key)}</div>`;
+  if (b.steps) { ST[key] = { s: b.steps, at: 0 }; return `<section class="steps" data-steps="${key}"></section>`; }
+  if (b.quiz) { QZ[key] = b.quiz; return `<section class="quiz" data-quiz="${key}"></section>`; }
+  if (b.task) return task(key, b.task);
+  return '';
+}
+
+const LBL = { owns: 'owns', shares: 'shares', moved: 'moved', dropped: 'dropped', shared: '& borrows', mut: '&mut borrows', ended: 'borrow ended' };
+function drawSteps(el) {
+  const o = ST[el.dataset.steps], f = o.s.frames[o.at], n = o.s.frames.length;
+  const vars = f.vars.map(([name, st, t]) => {
+    const tgt = t === undefined ? '' : typeof t === 'number' ? `<b class="hid">${t}</b>` : `<code>${esc(t)}</code>`;
+    return `<li class="v ${st}"><code class="vn">${esc(name)}</code><span class="pill">${esc(LBL[st])} ${tgt}</span></li>`;
+  }).join('');
+  const heap = f.heap.map(([id, label, st]) => `<li class="h ${st || ''}"><b class="hid">${id}</b><code>${esc(label)}</code>${st ? '<span class="pill">freed</span>' : ''}</li>`).join('');
+  el.innerHTML = `<div class="sh"><span class="tag">Memory, step by step</span><span class="count">Step ${o.at + 1} of ${n}</span></div>
+<pre class="scode">${o.s.code.split('\n').map((l, i) => `<span class="ln${i + 1 === f.line ? ' cur' : ''}">${hl(l, 'rs')}</span>`).join('')}</pre>
+<div class="mem"><div><h3>Variables</h3><ul>${vars}</ul></div><div><h3>Heap</h3><ul>${heap}</ul></div></div>
+<p class="snote">${md(f.note)}</p>
+<div class="ctl"><button type="button" class="btn" data-step="-1"${o.at === 0 ? ' disabled' : ''}>Back</button><button type="button" class="btn primary" data-step="1"${o.at === n - 1 ? ' disabled' : ''}>Next step</button></div>`;
+}
+function drawQuiz(el) {
+  const key = el.dataset.quiz, q = QZ[key], ans = S.quiz[key], done = ans !== undefined;
+  const code = q.rs ? fig(q.rs, 'rs', { unit: { src: q.rs, pre: q.pre, k: q.k }, runLabel: 'Try it', nums: q.nums }) : '';
+  const opts = q.opts.map((o, i) => `<button type="button" class="opt${done && i === q.a ? ' right' : done && i === ans ? ' wrong' : ''}" data-opt="${i}"${done ? ' disabled' : ''}>${md(o)}</button>`).join('');
+  el.innerHTML = `<div class="qh"><span class="tag">Check</span><p>${md(q.q)}</p></div>${code}<div class="opts">${opts}</div>` +
+    (done ? `<p class="why"><strong>${ans === q.a ? 'Correct.' : 'Not quite.'}</strong> ${md(q.why)}</p>` : '');
+}
+function task(key, t) {
+  const start = taskCode(t, t.todo), sol = taskCode(t, t.sol);
+  TK[key] = start;
+  const shown = t.top || t.rest ? t.sol : sol;
+  return `<section class="task"><div class="qh"><span class="tag">Exercise</span><h3>${md(t.title)}</h3></div><p>${md(t.text)}</p>${fig(start, 'rs')}
+<div class="acts"><a class="btn primary" href="${esc(PLAY + encodeURIComponent(start))}" target="_blank" rel="noopener">Open in Playground ↗</a><button type="button" class="btn" data-copy="${key}">Copy code</button><button type="button" class="btn" data-sol aria-expanded="false">Show solution</button></div>
+<div class="sol" hidden>${fig(shown, 'rs', { unit: { src: sol }, runLabel: 'Run solution' })}${t.out !== undefined ? outBox(t.out) : ''}${t.note ? `<p>${md(t.note)}</p>` : ''}</div></section>`;
+}
+
+// views
+function renderLesson(les) {
+  const i = LESSONS.indexOf(les), prev = LESSONS[i - 1], next = LESSONS[i + 1];
+  main.innerHTML = `<article class="lesson"><header class="lh"><p class="eyebrow">Lesson ${i + 1} of ${LESSONS.length} · about ${les.min} min</p><h1>${esc(les.title)}</h1><div class="note bridge"><span class="tag">You already know</span><p>${md(les.bridge)}</p></div></header>
+${les.blocks.map((b, j) => block(les, b, j)).join('\n')}
+<nav class="pager">${prev ? `<a class="btn" href="#${prev.id}">← ${esc(prev.title)}</a>` : '<span></span>'}<button type="button" class="btn primary" id="done" data-id="${les.id}" data-next="${next ? next.id : 'cheatsheet'}">${S.done[les.id] ? 'Continue' : 'Mark done and continue'} →</button></nav></article>`;
+  main.querySelectorAll('[data-steps]').forEach(drawSteps);
+  main.querySelectorAll('[data-quiz]').forEach(drawQuiz);
+}
+function renderCheats() {
+  const num = id => LESSONS.findIndex(l => l.id === id) + 1;
+  main.innerHTML = `<article class="lesson"><header class="lh"><p class="eyebrow">Reference</p><h1>Cheat sheet</h1><p>What you would write in C# or TypeScript, and the Rust for it. The number opens the lesson that explains the difference.</p></header>
+<label class="filter" for="cheat-filter">Filter<input id="cheat-filter" type="search" placeholder="span, null, interface" autocomplete="off"></label>
+<div class="tw"><table class="cheats"><thead><tr><th>C# / TypeScript</th><th>Rust</th><th>Lesson</th></tr></thead><tbody>${CHEATS.map(c => `<tr data-t="${esc((c[0] + ' ' + c[1]).toLowerCase())}"><td>${md(c[0])}</td><td>${md(c[1])}</td><td><a href="#${c[2]}" title="${esc(LESSONS[num(c[2]) - 1].title)}">${num(c[2])}</a></td></tr>`).join('')}</tbody></table></div>
+<p id="cheat-none" hidden>No match. Try a shorter word.</p></article>`;
+}
+function drawToc(cur) {
+  toc.innerHTML = `<p class="toc-h">Lessons</p><ol>${LESSONS.map((l, i) => `<li><a href="#${l.id}" class="${l.id === cur ? 'cur ' : ''}${S.done[l.id] ? 'done' : ''}"${l.id === cur ? ' aria-current="page"' : ''}><span class="num">${S.done[l.id] ? '✓' : i + 1}</span><span>${esc(l.title)}</span></a></li>`).join('')}</ol>
+<a href="#cheatsheet" class="cheat${cur === 'cheatsheet' ? ' cur' : ''}"><span class="num">≡</span><span>Cheat sheet</span></a>
+<button type="button" class="reset" id="reset">Reset progress</button>`;
+  const n = LESSONS.filter(l => S.done[l.id]).length;
+  $('#progText').textContent = n + ' / ' + LESSONS.length;
+  $('#bar').style.width = (100 * n / LESSONS.length) + '%';
+}
+function closeMenu() { toc.classList.remove('open'); menu.setAttribute('aria-expanded', 'false'); }
+let current = '';
+function route() {
+  let id = location.hash.slice(1);
+  const known = x => x === 'cheatsheet' || LESSONS.some(l => l.id === x);
+  if (!known(id)) id = known(S.last) ? S.last : LESSONS[0].id;
+  current = id;
+  if (id === 'cheatsheet') renderCheats(); else renderLesson(LESSONS.find(l => l.id === id));
+  S.last = id; save();
+  drawToc(id); closeMenu();
+  window.scrollTo(0, 0);
+}
+
+// events
+document.addEventListener('click', e => {
+  const t = e.target.closest('button,a');
+  if (!t) return;
+  if (t.id === 'menu') { const open = toc.classList.toggle('open'); menu.setAttribute('aria-expanded', open); return; }
+  if (t.closest('#toc') && t.tagName === 'A') { closeMenu(); return; }
+  if (t.id === 'reset') {
+    if (t.dataset.armed) { S.done = {}; S.quiz = {}; save(); route(); }
+    else { t.dataset.armed = '1'; t.textContent = 'Click again to clear all progress'; }
+    return;
+  }
+  if (t.id === 'done') {
+    S.done[t.dataset.id] = true; save();
+    if (location.hash.slice(1) === t.dataset.next) route(); else location.hash = t.dataset.next;
+    return;
+  }
+  if (t.dataset.lang) {
+    S.pref = t.dataset.lang; save();
+    main.querySelectorAll('[data-cmp]').forEach(f => {
+      const c = CM[f.dataset.cmp];
+      if (!c[S.pref] || !f.querySelector('.tab')) return;
+      f.querySelector('code').innerHTML = hl(c[S.pref], S.pref);
+      f.querySelectorAll('.tab').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === S.pref));
+    });
+    return;
+  }
+  if (t.dataset.step) {
+    const el = t.closest('.steps'), o = ST[el.dataset.steps];
+    o.at = Math.max(0, Math.min(o.s.frames.length - 1, o.at + Number(t.dataset.step)));
+    drawSteps(el);
+    const again = el.querySelector(`[data-step="${t.dataset.step}"]:not(:disabled)`) || el.querySelector('[data-step]:not(:disabled)');
+    if (again) again.focus();
+    return;
+  }
+  if (t.dataset.opt) {
+    const el = t.closest('.quiz');
+    S.quiz[el.dataset.quiz] = Number(t.dataset.opt); save();
+    drawQuiz(el);
+    return;
+  }
+  if (t.dataset.copy) {
+    const label = t.textContent;
+    const say = msg => { t.textContent = msg; setTimeout(() => { t.textContent = label; }, 1600); };
+    try { navigator.clipboard.writeText(TK[t.dataset.copy]).then(() => say('Copied'), () => say('Copy blocked: select the code')); }
+    catch (err) { say('Copy blocked: select the code'); }
+    return;
+  }
+  if ('sol' in t.dataset) {
+    const sol = t.closest('.task').querySelector('.sol');
+    sol.hidden = !sol.hidden;
+    t.setAttribute('aria-expanded', !sol.hidden);
+    t.textContent = sol.hidden ? 'Show solution' : 'Hide solution';
+  }
+});
+document.addEventListener('input', e => {
+  if (e.target.id !== 'cheat-filter') return;
+  const q = e.target.value.trim().toLowerCase();
+  let shown = 0;
+  main.querySelectorAll('.cheats tbody tr').forEach(r => { const hit = r.dataset.t.includes(q); r.hidden = !hit; if (hit) shown++; });
+  $('#cheat-none').hidden = shown > 0;
+});
+window.addEventListener('hashchange', route);
+route();
+</script>
+</body>
+</html>
