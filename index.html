@@ -97,7 +97,7 @@ h3{font:600 16px/1.3 var(--body)}
 /* code */
 .stack{display:flex;flex-direction:column;gap:8px;min-width:0}
 .cmp{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
-@media (min-width:820px){.cmp{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
+@media (min-width:820px){.cmp{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 .code{margin:0;min-width:0;border:1px solid var(--line);border-radius:8px;background:var(--code-bg);overflow:hidden}
 .code figcaption{display:flex;align-items:center;gap:6px;min-height:34px;padding:4px 10px;border-bottom:1px solid var(--line);font:600 12px/1 var(--body);color:var(--muted)}
 .lang{display:inline-flex;align-items:center;gap:6px}
@@ -109,9 +109,11 @@ h3{font:600 16px/1.3 var(--body)}
 .code pre{padding:12px;overflow-x:auto;font:400 13px/1.55 var(--mono);tab-size:4;color:var(--ink)}
 .code i,.scode i{font-style:normal}
 i.k{color:var(--tk-k)} i.s{color:var(--tk-s)} i.c{color:var(--tk-c)} i.n{color:var(--tk-n)} i.t{color:var(--tk-t)} i.m{color:var(--tk-m)} i.l,i.a{color:var(--accent)}
-.nl{display:block;counter-increment:l}
-.nl::before{content:counter(l);display:inline-block;width:1.4em;margin-right:1em;text-align:right;color:var(--muted)}
-pre.nums{counter-reset:l}
+.cl{display:block;min-height:1.55em}
+pre code{display:block}
+pre.nums{counter-reset:l;padding-left:3.3em}
+.nums .cl{position:relative;counter-increment:l}
+.nums .cl::before{content:counter(l);position:absolute;left:-2.5em;width:1.7em;text-align:right;color:var(--muted)}
 .out,.err{border:1px dashed var(--line);border-radius:8px;padding:8px 12px;min-width:0}
 .out pre,.err pre{font:400 13px/1.5 var(--mono);overflow-x:auto}
 .out::before{content:"Output";display:block;font:600 11px/1 var(--body);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
@@ -151,8 +153,8 @@ tr:last-child td{border-bottom:0}
 .sh{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .count{font:500 13px/1 var(--body);color:var(--muted);font-variant-numeric:tabular-nums}
 .scode{font:400 13px/1.6 var(--mono);overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--code-bg);padding:8px 0}
-.ln{display:block;padding:0 12px;border-left:3px solid transparent;min-height:1.6em;opacity:.55}
-.ln.cur{background:var(--accent-soft);border-left-color:var(--accent);opacity:1}
+.scode .cl{padding:0 12px;border-left:3px solid transparent;opacity:.55}
+.scode .cl.cur{background:var(--accent-soft);border-left-color:var(--accent);opacity:1}
 .mem{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
 .mem h3{font:600 11px/1 var(--body);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
 .mem ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
@@ -173,12 +175,66 @@ tr:last-child td{border-bottom:0}
 .filter input{font:400 16px/1.2 var(--body);padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);letter-spacing:0;text-transform:none}
 .cheats td:last-child{white-space:nowrap}
 .cheats a{font:600 13px/1 var(--mono)}
+
+/* theme switch, pager, touch */
+.theme{display:flex;align-items:center;gap:4px;margin:18px 10px 0}
+.theme span{margin-right:6px;font:600 11px/1 var(--body);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.theme button{font:600 12px/1 var(--body);padding:9px 11px;border-radius:6px;border:1px solid var(--line);background:none;color:var(--muted);cursor:pointer}
+.theme button[aria-pressed="true"]{background:var(--surface);color:var(--ink);border-color:var(--muted)}
+#done{flex-direction:column;align-items:flex-start;gap:5px;line-height:1.2;text-align:left}
+#done small{font:400 12.5px/1.2 var(--body);opacity:.85}
+button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+
+@media (max-width:899px){body.lock{overflow:hidden}}
+@media (max-width:420px){.brand .long{display:none}}
+@media (max-width:700px){
+  /* code wraps with a hanging indent; trailing comments move above their line */
+  .code pre,.scode,.out pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12.5px}
+  .cx{display:block;padding-left:calc(var(--i)*1ch + 2ch);text-indent:calc(var(--i)*-1ch - 2ch)}
+  .tc{display:flex;flex-direction:column-reverse}
+  .tc .gap{display:none}
+  .tc>i.c{display:block;padding-left:calc(var(--i)*1ch)}
+  .err pre{font-size:12px}
+}
+@media (max-width:600px){
+  main{padding:20px 16px 72px}
+  .lesson{gap:16px}
+  .lesson>.stack,.lesson>.code,.lesson>.tw,.lesson>.quiz,.lesson>.task,.lesson>.steps{margin-inline:-16px}
+  .lesson>.code,.lesson>.stack>.code,.lesson>.stack .cmp .code,.lesson>.tw,.lesson>.quiz,.lesson>.task,.lesson>.steps,.lesson>.stack>.err{border-radius:0;border-inline-width:0}
+  .lesson>.stack>.err{border-left-width:3px}
+  .lesson>.stack>.out{margin-inline:16px}
+  .cmp{gap:0}
+  .cmp .code+.code{border-top-width:0}
+  .quiz,.task,.steps{padding:16px}
+  .code figcaption{min-height:42px;padding:4px 12px}
+  .lesson>.code figcaption,.lesson>.stack figcaption{padding-inline:16px}
+  .lesson>.code pre,.lesson>.stack .code pre{padding-inline:16px}
+  .run{font-size:13px;padding:12px 0 12px 14px}
+  .tab{padding:10px}
+  .btn{min-height:44px;justify-content:center}
+  .opt{padding:13px 14px}
+  .acts{display:grid;grid-template-columns:1fr 1fr}
+  .acts .primary{grid-column:1/-1}
+  .ctl{display:grid;grid-template-columns:1fr 2fr}
+  .pager{flex-direction:column-reverse;align-items:stretch}
+  #done{align-items:center;text-align:center}
+  .snote{min-height:6.2em}
+  .mem{gap:8px}
+  .mem li{font-size:12.5px;padding:5px 6px}
+  td:first-child,th:first-child{padding-left:16px}
+  td:last-child,th:last-child{padding-right:16px}
+  .t3 thead{display:none}
+  .t3 tr{display:block;padding:10px 16px;border-bottom:1px solid var(--line)}
+  .t3 tr:last-child{border-bottom:0}
+  .t3 td{display:grid;grid-template-columns:6.4em minmax(0,1fr);gap:10px;padding:3px 0;border:0}
+  .t3 td::before{content:attr(data-l);font:600 10.5px/1.9 var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+}
 </style>
 </head>
 <body>
 <header class="top">
   <button id="menu" type="button" aria-expanded="false" aria-controls="toc">Lessons</button>
-  <a class="brand" href="#start"><b>Rust</b> for C# developers</a>
+  <a class="brand" href="#start"><b>Rust</b> for C#<span class="long"> developers</span></a>
   <div class="prog"><span id="progText">0 / 15</span><span class="bar" aria-hidden="true"><i id="bar"></i></span></div>
 </header>
 <div class="shell">
@@ -1466,11 +1522,11 @@ fn main() {
     // geometry::square(2.0);       // error: function square is private
 }`, out: "3.14"},
 {h: "Modules as files"},
-{code: R`src/
-  main.rs           crate root, contains:  mod geometry;
-  geometry.rs       the body of module geometry, contains:  pub mod shapes;
-  geometry/
-    shapes.rs       module geometry::shapes`, lang: "txt"},
+{table: {head: ["File", "Role"], rows: [
+["`src/main.rs`", "Crate root. Declares `mod geometry;`"],
+["`src/geometry.rs`", "Body of module `geometry`. Declares `pub mod shapes;`"],
+["`src/geometry/shapes.rs`", "Module `geometry::shapes`"],
+]}},
 {list: [
 "Files are not discovered automatically. A file belongs to the crate only when a parent module declares it with `mod name;`.",
 "`use` only shortens paths, like `using`.",
@@ -1830,9 +1886,25 @@ function md(s) {
 
 // saved progress: one browser only
 const KEY = 'rust-for-csharp-v1';
-let S = { done: {}, quiz: {}, pref: 'cs', last: '' };
+let S = { done: {}, quiz: {}, pref: 'cs', last: '', theme: 'auto' };
 try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(S, JSON.parse(raw)); } catch (e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+
+// theme: follow the host or the device unless the reader picked one
+const rootEl = document.documentElement;
+let hostTheme = rootEl.getAttribute('data-theme');
+const picked = () => S.theme === 'light' || S.theme === 'dark';
+function applyTheme() {
+  const want = picked() ? S.theme : hostTheme;
+  if (!want) rootEl.removeAttribute('data-theme');
+  else if (rootEl.getAttribute('data-theme') !== want) rootEl.setAttribute('data-theme', want);
+}
+new MutationObserver(() => {
+  const now = rootEl.getAttribute('data-theme');
+  if (!picked()) hostTheme = now;
+  else if (now !== S.theme) { hostTheme = now; applyTheme(); }
+}).observe(rootEl, { attributes: true, attributeFilter: ['data-theme'] });
+applyTheme();
 
 // syntax colouring
 const words = s => new Set(s.split(' '));
@@ -1859,6 +1931,19 @@ function hl(src, lang) {
   }
   return out + esc(src.slice(last));
 }
+// one block per source line, so phones can wrap lines and lift trailing comments
+function lines(src, lang, o = {}) {
+  const plain = !KW[lang];
+  return src.split('\n').map((line, n) => {
+    const ind = line.match(/^ */)[0].length;
+    // lift a trailing comment only when the line is too long for a phone
+    const m = plain || line.length <= 42 ? null : line.match(/^(.*?\S)(\s{2,})(\/\/.*)$/);
+    const body = m
+      ? `<span class="cx">${hl(m[1], lang)}</span><span class="gap">${m[2]}</span><i class="c">${esc(m[3])}</i>`
+      : `<span class="cx">${hl(line, lang)}</span>`;
+    return `<span class="cl${m ? ' tc' : ''}${o.cur === n + 1 ? ' cur' : ''}" style="--i:${ind}">${body}</span>`;
+  }).join('');
+}
 function hlErr(text) {
   return text.split('\n').map(raw => {
     const l = esc(raw);
@@ -1880,8 +1965,7 @@ const CM = {}, ST = {}, QZ = {}, TK = {};
 const playUrl = u => PLAY + encodeURIComponent(program(u));
 function fig(src, lang, o = {}) {
   const run = o.unit ? `<a class="run" href="${esc(playUrl(o.unit))}" target="_blank" rel="noopener">${o.runLabel || 'Run'} ↗</a>` : '';
-  const body = o.nums ? hl(src, lang).split('\n').map(l => `<span class="nl">${l}</span>`).join('') : hl(src, lang);
-  return `<figure class="code"><figcaption><span class="lang ${lang}">${NAMES[lang]}</span>${run}</figcaption><pre${o.nums ? ' class="nums"' : ''}><code>${body}</code></pre></figure>`;
+  return `<figure class="code"><figcaption><span class="lang ${lang}">${NAMES[lang]}</span>${run}</figcaption><pre${o.nums ? ' class="nums"' : ''}><code>${lines(src, lang)}</code></pre></figure>`;
 }
 function otherPane(key, c) {
   const langs = ['cs', 'ts'].filter(l => c[l]);
@@ -1889,7 +1973,7 @@ function otherPane(key, c) {
   const head = langs.length > 1
     ? langs.map(l => `<button type="button" class="tab ${l}" data-lang="${l}" aria-pressed="${l === cur}">${NAMES[l]}</button>`).join('')
     : `<span class="lang ${cur}">${NAMES[cur]}</span>`;
-  return `<figure class="code" data-cmp="${key}"><figcaption>${head}</figcaption><pre><code>${hl(c[cur], cur)}</code></pre></figure>`;
+  return `<figure class="code" data-cmp="${key}"><figcaption>${head}</figcaption><pre><code>${lines(c[cur], cur)}</code></pre></figure>`;
 }
 const outBox = t => `<div class="out"><pre>${esc(t)}</pre></div>`;
 function errBox(t) {
@@ -1907,7 +1991,7 @@ function block(les, b, i) {
   if (b.list) return `<ul class="pts">${b.list.map(x => `<li>${md(x)}</li>`).join('')}</ul>`;
   if (b.trap) return note('trap', 'Trap', b.trap);
   if (b.tip) return note('tip', 'Tip', b.tip);
-  if (b.table) return `<div class="tw"><table><thead><tr>${b.table.head.map(h => `<th>${md(h)}</th>`).join('')}</tr></thead><tbody>${b.table.rows.map(r => `<tr>${r.map(c => `<td>${md(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  if (b.table) return `<div class="tw"><table${b.table.head.length > 2 ? ' class="t3"' : ''}><thead><tr>${b.table.head.map(h => `<th>${md(h)}</th>`).join('')}</tr></thead><tbody>${b.table.rows.map(r => `<tr>${r.map((c, j) => `<td data-l="${esc(b.table.head[j])}"><span>${md(c)}</span></td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
   if (b.code) return fig(b.code, b.lang);
   if (b.cmp) {
     CM[key] = b.cmp;
@@ -1929,10 +2013,10 @@ function drawSteps(el) {
   }).join('');
   const heap = f.heap.map(([id, label, st]) => `<li class="h ${st || ''}"><b class="hid">${id}</b><code>${esc(label)}</code>${st ? '<span class="pill">freed</span>' : ''}</li>`).join('');
   el.innerHTML = `<div class="sh"><span class="tag">Memory, step by step</span><span class="count">Step ${o.at + 1} of ${n}</span></div>
-<pre class="scode">${o.s.code.split('\n').map((l, i) => `<span class="ln${i + 1 === f.line ? ' cur' : ''}">${hl(l, 'rs')}</span>`).join('')}</pre>
-<div class="mem"><div><h3>Variables</h3><ul>${vars}</ul></div><div><h3>Heap</h3><ul>${heap}</ul></div></div>
+<pre class="scode">${lines(o.s.code, 'rs', { cur: f.line })}</pre>
 <p class="snote">${md(f.note)}</p>
-<div class="ctl"><button type="button" class="btn" data-step="-1"${o.at === 0 ? ' disabled' : ''}>Back</button><button type="button" class="btn primary" data-step="1"${o.at === n - 1 ? ' disabled' : ''}>Next step</button></div>`;
+<div class="ctl"><button type="button" class="btn" data-step="-1"${o.at === 0 ? ' disabled' : ''}>Back</button><button type="button" class="btn primary" data-step="1"${o.at === n - 1 ? ' disabled' : ''}>Next step</button></div>
+<div class="mem"><div><h3>Variables</h3><ul>${vars}</ul></div><div><h3>Heap</h3><ul>${heap}</ul></div></div>`;
 }
 function drawQuiz(el) {
   const key = el.dataset.quiz, q = QZ[key], ans = S.quiz[key], done = ans !== undefined;
@@ -1955,7 +2039,7 @@ function renderLesson(les) {
   const i = LESSONS.indexOf(les), prev = LESSONS[i - 1], next = LESSONS[i + 1];
   main.innerHTML = `<article class="lesson"><header class="lh"><p class="eyebrow">Lesson ${i + 1} of ${LESSONS.length} · about ${les.min} min</p><h1>${esc(les.title)}</h1><div class="note bridge"><span class="tag">You already know</span><p>${md(les.bridge)}</p></div></header>
 ${les.blocks.map((b, j) => block(les, b, j)).join('\n')}
-<nav class="pager">${prev ? `<a class="btn" href="#${prev.id}">← ${esc(prev.title)}</a>` : '<span></span>'}<button type="button" class="btn primary" id="done" data-id="${les.id}" data-next="${next ? next.id : 'cheatsheet'}">${S.done[les.id] ? 'Continue' : 'Mark done and continue'} →</button></nav></article>`;
+<nav class="pager">${prev ? `<a class="btn" href="#${prev.id}">← Previous</a>` : '<span></span>'}<button type="button" class="btn primary" id="done" data-id="${les.id}" data-next="${next ? next.id : 'cheatsheet'}"><span>${S.done[les.id] ? 'Continue' : 'Mark done and continue'} →</span><small>${next ? 'Next: ' + esc(next.title) : 'Then: the cheat sheet'}</small></button></nav></article>`;
   main.querySelectorAll('[data-steps]').forEach(drawSteps);
   main.querySelectorAll('[data-quiz]').forEach(drawQuiz);
 }
@@ -1969,12 +2053,13 @@ function renderCheats() {
 function drawToc(cur) {
   toc.innerHTML = `<p class="toc-h">Lessons</p><ol>${LESSONS.map((l, i) => `<li><a href="#${l.id}" class="${l.id === cur ? 'cur ' : ''}${S.done[l.id] ? 'done' : ''}"${l.id === cur ? ' aria-current="page"' : ''}><span class="num">${S.done[l.id] ? '✓' : i + 1}</span><span>${esc(l.title)}</span></a></li>`).join('')}</ol>
 <a href="#cheatsheet" class="cheat${cur === 'cheatsheet' ? ' cur' : ''}"><span class="num">≡</span><span>Cheat sheet</span></a>
+<div class="theme" role="group" aria-label="Theme"><span>Theme</span>${['auto', 'light', 'dark'].map(t => `<button type="button" data-theme-set="${t}" aria-pressed="${S.theme === t}">${t[0].toUpperCase() + t.slice(1)}</button>`).join('')}</div>
 <button type="button" class="reset" id="reset">Reset progress</button>`;
   const n = LESSONS.filter(l => S.done[l.id]).length;
   $('#progText').textContent = n + ' / ' + LESSONS.length;
   $('#bar').style.width = (100 * n / LESSONS.length) + '%';
 }
-function closeMenu() { toc.classList.remove('open'); menu.setAttribute('aria-expanded', 'false'); }
+function closeMenu() { toc.classList.remove('open'); menu.setAttribute('aria-expanded', 'false'); document.body.classList.remove('lock'); }
 let current = '';
 function route() {
   let id = location.hash.slice(1);
@@ -1991,7 +2076,12 @@ function route() {
 document.addEventListener('click', e => {
   const t = e.target.closest('button,a');
   if (!t) return;
-  if (t.id === 'menu') { const open = toc.classList.toggle('open'); menu.setAttribute('aria-expanded', open); return; }
+  if (t.id === 'menu') { const open = toc.classList.toggle('open'); menu.setAttribute('aria-expanded', open); document.body.classList.toggle('lock', open); return; }
+  if (t.dataset.themeSet) {
+    S.theme = t.dataset.themeSet; save(); applyTheme(); drawToc(current);
+    const b = toc.querySelector(`[data-theme-set="${S.theme}"]`); if (b) b.focus();
+    return;
+  }
   if (t.closest('#toc') && t.tagName === 'A') { closeMenu(); return; }
   if (t.id === 'reset') {
     if (t.dataset.armed) { S.done = {}; S.quiz = {}; save(); route(); }
@@ -2008,7 +2098,7 @@ document.addEventListener('click', e => {
     main.querySelectorAll('[data-cmp]').forEach(f => {
       const c = CM[f.dataset.cmp];
       if (!c[S.pref] || !f.querySelector('.tab')) return;
-      f.querySelector('code').innerHTML = hl(c[S.pref], S.pref);
+      f.querySelector('code').innerHTML = lines(c[S.pref], S.pref);
       f.querySelectorAll('.tab').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === S.pref));
     });
     return;
